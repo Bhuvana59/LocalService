@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users — LocalFix Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header (Dark Blue) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-deep-blue text-on-deep-blue px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-deep-blue" data-design-text-token="headline-md">LocalFix Admin</span>
+      </a>
+      <button id="admin-sidebar-toggle" type="button" aria-label="Open admin menu" aria-expanded="false" aria-controls="admin-sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded text-on-deep-blue hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Dark Blue Left Sidebar (Shared Admin Shell) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 shrink-0 min-h-[1024px] bg-deep-blue text-on-deep-blue p-gutter-lg flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/Home.html" class="hidden lg:inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange rounded">
+          <span class="w-10 h-10 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-deep-blue leading-none" data-design-text-token="headline-md">LocalFix</span>
+            <span class="font-label text-label-sm text-deep-blue-tint" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#awaiting-approval" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center justify-between gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Providers</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-accent-orange text-on-accent-orange font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="#users" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-on-primary-container text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#charts" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span>Bookings</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span>Disputes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-on-primary-container flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-on-primary-container text-on-deep-blue flex items-center justify-center font-label text-label-md shrink-0">AD</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-deep-blue truncate" data-design-text-token="label-md">Alex Rivera</span>
+          <span class="font-label text-label-sm text-deep-blue-tint truncate" data-design-text-token="label-sm">Operations Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="users" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div>
+        <h1 class="font-headline text-headline-lg text-deep-blue" data-design-text-token="headline-lg">Manage Users</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Review pending provider documents, approve or reject accounts, and manage customer access.
+        </p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <section class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-md shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+        <label class="md:col-span-6 relative flex items-center">
+          <span class="sr-only">Search users by name or email</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="user-search" type="search" placeholder="Search by name or email..." class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+        </label>
+
+        <label class="md:col-span-3 flex items-center gap-gutter-sm">
+          <span class="sr-only">Filter by role</span>
+          <select id="role-filter" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            <option value="All">All roles</option>
+            <option value="Customer">Customer</option>
+            <option value="Provider">Provider</option>
+          </select>
+        </label>
+
+        <label class="md:col-span-3 flex items-center gap-gutter-sm">
+          <span class="sr-only">Filter by status</span>
+          <select id="status-filter" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            <option value="All">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Users Data Table -->
+      <section class="bg-light-surface-card rounded-md border border-light-outline-variant shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface">
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Name</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Email</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Role</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Joined date</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right" data-design-text-token="label-md">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="divide-y divide-light-outline-variant">
+              <!-- Row 1: Pending Provider -->
+              <tr data-user-row data-name="Marcus Vance" data-email="marcus.vance@localfix.app" data-role="Provider" data-status="Pending">
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Marcus Vance</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">marcus.vance@localfix.app</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-deep-blue-tint text-on-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Provider</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-status-badge class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending">
+                    <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 5, 2026</td>
+                <td class="px-gutter-md py-gutter-md text-right">
+                  <div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs">
+                    <button type="button" data-view-docs="Marcus Vance" data-docs-trade="Plumbing · Seattle, WA" class="min-h-[36px] px-gutter-sm py-1 rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">View documents</button>
+                    <button type="button" data-approve-user class="min-h-[36px] px-gutter-sm py-1 rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-sm" data-design-text-token="label-sm">Approve</button>
+                    <button type="button" data-reject-user class="min-h-[36px] px-gutter-sm py-1 rounded border border-error text-error hover:bg-status-cancelled font-label text-label-sm" data-design-text-token="label-sm">Reject</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Pending Provider -->
+              <tr data-user-row data-name="Elena Rostova" data-email="elena.rostova@localfix.app" data-role="Provider" data-status="Pending">
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Rostova</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">elena.rostova@localfix.app</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-deep-blue-tint text-on-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Provider</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-status-badge class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending">
+                    <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 4, 2026</td>
+                <td class="px-gutter-md py-gutter-md text-right">
+                  <div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs">
+                    <button type="button" data-view-docs="Elena Rostova" data-docs-trade="Electrical · Bellevue, WA" class="min-h-[36px] px-gutter-sm py-1 rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">View documents</button>
+                    <button type="button" data-approve-user class="min-h-[36px] px-gutter-sm py-1 rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-sm" data-design-text-token="label-sm">Approve</button>
+                    <button type="button" data-reject-user class="min-h-[36px] px-gutter-sm py-1 rounded border border-error text-error hover:bg-status-cancelled font-label text-label-sm" data-design-text-token="label-sm">Reject</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Active Customer -->
+              <tr data-user-row data-name="Hannah Kim" data-email="hannah.kim@gmail.com" data-role="Customer" data-status="Active">
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hannah Kim</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">hannah.kim@gmail.com</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-subtle text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Customer</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-status-badge class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Nov 18, 2026</td>
+                <td class="px-gutter-md py-gutter-md text-right">
+                  <button type="button" data-toggle-block class="min-h-[36px] px-gutter-md py-1 rounded border border-error text-error hover:bg-status-cancelled font-label text-label-sm" data-design-text-token="label-sm">Block</button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Active Provider -->
+              <tr data-user-row data-name="Sofia Morales" data-email="sofia.morales@localfix.app" data-role="Provider" data-status="Active">
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Sofia Morales</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">sofia.morales@localfix.app</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-deep-blue-tint text-on-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Provider</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-status-badge class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Oct 29, 2026</td>
+                <td class="px-gutter-md py-gutter-md text-right">
+                  <button type="button" data-toggle-block class="min-h-[36px] px-gutter-md py-1 rounded border border-error text-error hover:bg-status-cancelled font-label text-label-sm" data-design-text-token="label-sm">Block</button>
+                </td>
+              </tr>
+
+              <!-- Row 5: Blocked Customer -->
+              <tr data-user-row data-name="Omar Patel" data-email="omar.patel@outlook.com" data-role="Customer" data-status="Blocked">
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Omar Patel</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">omar.patel@outlook.com</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-surface-subtle text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Customer</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-status-badge class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-cancelled text-on-status-cancelled">
+                    <span class="w-2 h-2 rounded-full bg-status-cancelled-dot" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Blocked</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Oct 12, 2026</td>
+                <td class="px-gutter-md py-gutter-md text-right">
+                  <button type="button" data-toggle-block class="min-h-[36px] px-gutter-md py-1 rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Unblock</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Provider Documents Side Drawer -->
+  <div id="docs-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-light-on-surface/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="docs-drawer-title" class="w-full max-w-md bg-light-surface-card min-h-[1024px] shadow-xl border-l border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div>
+            <h2 id="docs-drawer-title" class="font-headline text-headline-md text-deep-blue" data-design-text-token="headline-md">Marcus Vance</h2>
+            <p id="docs-drawer-trade" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Plumbing · Seattle, WA</p>
+          </div>
+          <button id="close-docs-drawer" type="button" aria-label="Close documents drawer" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Government ID Proof</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-status-completed text-on-status-completed font-label text-label-sm">Verified</span>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">State_ID_Front_Back.pdf · 1.8 MB</span>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Trade License Certificate</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Pending</span>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">WA_Plumbing_License_2026.pdf · 2.4 MB</span>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Liability Insurance</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Pending</span>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Insurance_Policy_2026.pdf · 1.2 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <button id="drawer-reject-btn" type="button" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded border border-error text-error hover:bg-status-cancelled font-label text-label-lg" data-design-text-token="label-lg">Reject</button>
+        <button id="drawer-approve-btn" type="button" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Approve</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('admin-sidebar-toggle');
+      const sidebar = document.getElementById('admin-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Filters
+      const searchInput = document.getElementById('user-search');
+      const roleFilter = document.getElementById('role-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const rows = document.querySelectorAll('[data-user-row]');
+
+      function filterRows() {
+        const q = searchInput.value.trim().toLowerCase();
+        const role = roleFilter.value;
+        const status = statusFilter.value;
+
+        rows.forEach(function (row) {
+          const name = row.getAttribute('data-name').toLowerCase();
+          const email = row.getAttribute('data-email').toLowerCase();
+          const r = row.getAttribute('data-role');
+          const s = row.getAttribute('data-status');
+
+          const show = (!q || name.includes(q) || email.includes(q)) &&
+                       (role === 'All' || r === role) &&
+                       (status === 'All' || s === status);
+          row.classList.toggle('hidden', !show);
+        });
+      }
+
+      searchInput.addEventListener('input', filterRows);
+      roleFilter.addEventListener('change', filterRows);
+      statusFilter.addEventListener('change', filterRows);
+
+      // Drawer
+      const backdrop = document.getElementById('docs-drawer-backdrop');
+      const drawerTitle = document.getElementById('docs-drawer-title');
+      const drawerTrade = document.getElementById('docs-drawer-trade');
+      const closeDrawerBtn = document.getElementById('close-docs-drawer');
+      let activeRow = null;
+
+      function setStatusBadge(row, status) {
+        row.setAttribute('data-status', status);
+        const badge = row.querySelector('[data-status-badge]');
+        if (!badge) return;
+        if (status === 'Active') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span><span class="font-label text-label-sm">Active</span>';
+        } else if (status === 'Blocked') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-cancelled text-on-status-cancelled';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-cancelled-dot" aria-hidden="true"></span><span class="font-label text-label-sm">Blocked</span>';
+        }
+      }
+
+      document.querySelectorAll('[data-view-docs]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRow = btn.closest('[data-user-row]');
+          drawerTitle.textContent = btn.getAttribute('data-view-docs');
+          drawerTrade.textContent = btn.getAttribute('data-docs-trade');
+          backdrop.classList.remove('hidden');
+        });
+      });
+
+      function closeDrawer() {
+        backdrop.classList.add('hidden');
+        activeRow = null;
+      }
+
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeDrawer(); });
+
+      document.getElementById('drawer-approve-btn').addEventListener('click', function () {
+        if (activeRow) setStatusBadge(activeRow, 'Active');
+        closeDrawer();
+      });
+
+      document.getElementById('drawer-reject-btn').addEventListener('click', function () {
+        if (activeRow) setStatusBadge(activeRow, 'Blocked');
+        closeDrawer();
+      });
+
+      document.querySelectorAll('[data-approve-user]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('[data-user-row]');
+          if (row) setStatusBadge(row, 'Active');
+        });
+      });
+
+      document.querySelectorAll('[data-reject-user]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('[data-user-row]');
+          if (row) setStatusBadge(row, 'Blocked');
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-block]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('[data-user-row]');
+          if (!row) return;
+          const isBlocked = row.getAttribute('data-status') === 'Blocked';
+          setStatusBadge(row, isBlocked ? 'Active' : 'Blocked');
+          btn.textContent = isBlocked ? 'Block' : 'Unblock';
+          btn.className = isBlocked
+            ? 'min-h-[36px] px-gutter-md py-1 rounded border border-error text-error hover:bg-status-cancelled font-label text-label-sm'
+            : 'min-h-[36px] px-gutter-md py-1 rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-sm';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

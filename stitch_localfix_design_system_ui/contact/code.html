@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — LocalFix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar (Shared Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded">
+          <span class="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <span class="font-headline text-headline-md text-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../services/Services.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="../faq/FAQ.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">FAQ</a>
+          <a href="#top" class="font-label text-label-lg text-deep-blue" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../auth-login-register/LoginRegister.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login / Register</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-card px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../home/Home.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Home</a>
+        <a href="../services/Services.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Services</a>
+        <a href="../faq/FAQ.html" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">FAQ</a>
+        <a href="#top" class="py-gutter-xs font-label text-label-lg text-deep-blue" data-design-text-token="label-lg">Contact</a>
+        <a href="../auth-login-register/LoginRegister.html" class="mt-gutter-xs inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-deep-blue text-on-deep-blue font-label text-label-lg" data-design-text-token="label-lg">Login / Register</a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 py-section px-gutter-md sm:px-gutter-lg">
+      <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Heading -->
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-blue">Contact us</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+            Have a question about a booking, billing, or joining as a LocalFix pro? Send us a note and our team will reply promptly.
+          </p>
+        </div>
+
+        <!-- Two-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column: Contact Form -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Send us a message</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Fill out the form below and we will get back to you within 15 minutes during support hours.
+              </p>
+            </div>
+
+            <!-- Success Message State -->
+            <div id="contact-success" role="status" class="hidden rounded-md p-gutter-md bg-status-completed text-on-status-completed flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md" data-design-text-token="title-md">Message sent!</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">
+                  Thanks for reaching out. A LocalFix support specialist will reply to your email shortly.
+                </span>
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+                  <input id="contact-name" type="text" autocomplete="name" placeholder="Jordan Taylor" required aria-describedby="contact-name-error" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+                  <span id="contact-name-error" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+                </label>
+
+                <!-- Email -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</span>
+                  <input id="contact-email" type="email" inputmode="email" autocomplete="email" placeholder="jordan@domain.com" required aria-describedby="contact-email-error" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+                  <span id="contact-email-error" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+                </label>
+              </div>
+
+              <!-- Subject -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Subject</span>
+                <input id="contact-subject" type="text" placeholder="Booking question, refund request, or feedback" required aria-describedby="contact-subject-error" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+                <span id="contact-subject-error" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Message -->
+              <label data-component-id="input-field-textarea" data-component-type="input-field" data-component-variant="textarea" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Message</span>
+                <textarea id="contact-message" rows="5" placeholder="Tell us how we can help..." required aria-describedby="contact-message-error" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none"></textarea>
+                <span id="contact-message-error" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Send Button -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue focus-visible:ring-offset-2 active:scale-[0.99] transition-all duration-state-change ease-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Send</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right Column: Support Details Card & Map Placeholder -->
+          <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Support details</h2>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Email -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Email</span>
+                  <a href="mailto:support@localfix.app" class="font-title text-title-md text-deep-blue hover:underline" data-design-text-token="title-md">support@localfix.app</a>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Phone number</span>
+                  <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">(206) 555-0148</span>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Office address</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">410 Terry Ave N, Suite 200, Seattle, WA 98109</span>
+                </div>
+              </div>
+
+              <!-- Support Hours -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-accent-orange-tint text-on-accent-orange-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Support hours</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Mon–Sat: 7:00 AM – 8:00 PM</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sun: 9:00 AM – 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Small Map Placeholder -->
+            <div class="rounded-md border border-light-outline-variant bg-deep-blue-tint p-gutter-md flex flex-col items-center justify-center gap-gutter-sm min-h-[176px] relative overflow-hidden">
+              <div class="w-12 h-12 rounded-full bg-deep-blue text-on-deep-blue flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">location_on</span>
+              </div>
+              <div class="text-center">
+                <p class="font-label text-label-lg text-deep-blue" data-design-text-token="label-lg">LocalFix Seattle Hub</p>
+                <p class="font-label text-label-sm text-on-deep-blue-tint" data-design-text-token="label-sm">South Lake Union · Seattle, WA</p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer class="bg-deep-blue text-on-deep-blue py-section px-gutter-md sm:px-gutter-lg">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+          </div>
+          <p class="font-body text-body-md text-deep-blue-tint" data-design-text-token="body-md">
+            Trusted local help for plumbing, electrical, carpentry, and home care.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Services</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="../services/Services.html" class="hover:underline">Plumbing</a></li>
+            <li><a href="../services/Services.html" class="hover:underline">Electrical</a></li>
+            <li><a href="../services/Services.html" class="hover:underline">Carpentry</a></li>
+            <li><a href="../services/Services.html" class="hover:underline">Cleaning</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Company</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="../home/Home.html#how-it-works" class="hover:underline">How it works</a></li>
+            <li><a href="../home/Home.html#providers" class="hover:underline">Top-rated pros</a></li>
+            <li><a href="../auth-login-register/LoginRegister.html" class="hover:underline">Become a Provider</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Support</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="../faq/FAQ.html" class="hover:underline">FAQ</a></li>
+            <li><a href="#top" class="hover:underline">Contact us</a></li>
+            <li><a href="../faq/FAQ.html" class="hover:underline">Trust &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-[1200px] mx-auto mt-gutter-xl pt-gutter-lg border-t border-light-outline flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-label text-label-sm text-deep-blue-tint">
+        <span>© 2026 LocalFix. All rights reserved.</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="hover:underline">Privacy Policy</a>
+          <a href="#top" class="hover:underline">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const form = document.getElementById('contact-form');
+      const successBanner = document.getElementById('contact-success');
+
+      function setError(inputId, errorId, message) {
+        const input = document.getElementById(inputId);
+        const err = document.getElementById(errorId);
+        if (!input || !err) return false;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('border-error', 'border-2');
+          input.classList.remove('border-light-outline-variant');
+          err.textContent = message;
+          err.classList.remove('hidden');
+          return false;
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error', 'border-2');
+          input.classList.add('border-light-outline-variant');
+          err.textContent = '';
+          err.classList.add('hidden');
+          return true;
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        successBanner.classList.add('hidden');
+
+        const nameVal = document.getElementById('contact-name').value.trim();
+        const emailVal = document.getElementById('contact-email').value.trim();
+        const subjectVal = document.getElementById('contact-subject').value.trim();
+        const messageVal = document.getElementById('contact-message').value.trim();
+
+        let valid = true;
+        valid = setError('contact-name', 'contact-name-error', nameVal.length >= 2 ? '' : 'Please enter your name.') && valid;
+        valid = setError('contact-email', 'contact-email-error', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : 'Enter a valid email address.') && valid;
+        valid = setError('contact-subject', 'contact-subject-error', subjectVal.length >= 2 ? '' : 'Please enter a subject.') && valid;
+        valid = setError('contact-message', 'contact-message-error', messageVal.length >= 5 ? '' : 'Please write a short message.') && valid;
+
+        if (valid) {
+          successBanner.classList.remove('hidden');
+          form.reset();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

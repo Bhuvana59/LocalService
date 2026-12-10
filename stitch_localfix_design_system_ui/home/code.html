@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — LocalFix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-md">
+        <!-- Logo -->
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded">
+          <span class="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <span class="font-headline text-headline-md text-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#top" class="font-label text-label-lg text-deep-blue" data-design-text-token="label-lg">Home</a>
+          <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">FAQ</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-deep-blue transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Auth CTA & Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../auth-login-register/LoginRegister.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login / Register</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-card px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#top" class="py-gutter-xs font-label text-label-lg text-deep-blue" data-design-text-token="label-lg">Home</a>
+        <a href="#services" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Services</a>
+        <a href="#how-it-works" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">FAQ</a>
+        <a href="#contact" class="py-gutter-xs font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Contact</a>
+        <a href="../auth-login-register/LoginRegister.html" class="mt-gutter-xs inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-deep-blue text-on-deep-blue font-label text-label-lg" data-design-text-token="label-lg">Login / Register</a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-deep-blue-tint border-b border-light-outline-variant py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-blue text-balance">Find a trusted plumber or electrician near you</h1>
+            <p class="font-body text-body-lg text-on-deep-blue-tint max-w-2xl mx-auto text-pretty" data-design-text-token="body-lg">
+              Compare verified local pros, see upfront hourly rates, and book a same-day home visit in minutes.
+            </p>
+          </div>
+
+          <!-- Hero Search Bar Card -->
+          <form id="hero-search-form" class="w-full max-w-4xl bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-md shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch text-left">
+            <!-- Service Type Dropdown -->
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Service type</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">build</span>
+                <select id="hero-service-select" class="w-full min-h-[48px] pl-11 pr-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+                  <option value="Plumbing">Plumbing</option>
+                  <option value="Electrical">Electrical</option>
+                  <option value="Carpentry">Carpentry</option>
+                  <option value="Painting">Painting</option>
+                  <option value="AC Repair">AC Repair</option>
+                  <option value="Cleaning">Cleaning</option>
+                </select>
+              </div>
+            </label>
+
+            <!-- Location Input + Use My Location -->
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="hero-location-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Location</label>
+                <button id="use-location-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-deep-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+                  <span data-design-text-token="label-sm">Use my location</span>
+                </button>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">location_on</span>
+                <input id="hero-location-input" type="text" placeholder="Enter neighborhood or ZIP code" class="w-full min-h-[48px] pl-11 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Search CTA -->
+            <div class="md:col-span-3 flex items-end">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue focus-visible:ring-offset-2 active:scale-[0.99] transition-all duration-state-change ease-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Search</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Search confirmation feedback -->
+          <div id="search-feedback" role="status" class="hidden rounded-md px-gutter-md py-gutter-sm bg-light-surface-card border border-light-outline-variant text-deep-blue font-label text-label-md">
+            Showing available pros near you.
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Services (6 Category Cards) -->
+      <section id="services" class="py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Popular Services</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choose a trade to browse verified local specialists.</p>
+            </div>
+            <a href="#providers" class="font-label text-label-lg text-deep-blue hover:underline inline-flex items-center gap-gutter-xs" data-design-text-token="label-lg">
+              <span>View all pros</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- 1. Plumbing -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">plumbing</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Plumbing</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Leak repairs, drain clearing, and fixture installs.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">24 pros · From $75/hr</span>
+              </div>
+            </a>
+
+            <!-- 2. Electrical -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">electrical_services</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Electrical</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Outlets, lighting, panel upgrades, and safety checks.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">19 pros · From $85/hr</span>
+              </div>
+            </a>
+
+            <!-- 3. Carpentry -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">carpenter</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Carpentry</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Custom shelving, door alignment, and trim work.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">16 pros · From $70/hr</span>
+              </div>
+            </a>
+
+            <!-- 4. Painting -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-accent-orange-tint text-on-accent-orange-tint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">format_paint</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Painting</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Interior rooms, touch-ups, and cabinet refinishing.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">22 pros · From $60/hr</span>
+              </div>
+            </a>
+
+            <!-- 5. AC Repair -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-deep-blue-tint text-deep-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">ac_unit</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AC Repair</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Seasonal tune-ups, diagnostics, and thermostat setup.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">14 pros · From $90/hr</span>
+              </div>
+            </a>
+
+            <!-- 6. Cleaning -->
+            <a href="#providers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] hover:border-deep-blue hover:shadow-[0_10px_24px_-4px_rgba(31,78,121,0.12)] transition-all duration-state-change ease-state-change flex items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-md bg-accent-orange-tint text-on-accent-orange-tint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cleaning_services</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cleaning</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Deep home cleans, move-out refreshes, and weekly care.</p>
+                <span class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">31 pros · From $50/hr</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (3 Steps) -->
+      <section id="how-it-works" class="bg-light-surface-card border-y border-light-outline-variant py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">How it works</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Three straightforward steps from finding a pro to a finished job.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Step 1: Search -->
+            <div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-full bg-deep-blue text-on-deep-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Search</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Pick the service you need and enter your neighborhood to see vetted pros nearby.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2: Book -->
+            <div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-full bg-accent-orange text-on-accent-orange flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Book</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Choose an open time slot with transparent hourly rates and confirm in seconds.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3: Get it done -->
+            <div class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-md">
+              <span class="w-12 h-12 rounded-full bg-deep-blue text-on-deep-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">task_alt</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Get it done</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Track your booking status from Confirmed to Completed and rate your experience.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top-Rated Providers (4 Cards) -->
+      <section id="providers" class="py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Top-rated providers</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Trusted professionals with high neighbor ratings near you.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Provider 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhRwqHmqzvG4VY83e1IouDNTzEkcxiamncWlB7iBGW3EwDlFdynLmj7eC-tWzYvwFCO7Xipg3269aIAcbJz36T-ex4BLx1LBTaIY5i7avxq72uiPcMYvfdOSmlBKKAQCcWzuyzlUL0WRIIdP-jiS0jt2o1wJMxPLDtJA3HK_ai2Q5nbybTtuwMD9nxJWR3UsCUBcPMs8fdlaXKAo0bBIoOY72WMpOoKykXJVjw6_9uInXgsd1tfSMrjog" alt="Marcus Vance, Licensed Plumber" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Marcus Vance</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Plumbing Specialist</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-[18px] text-accent-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.9 (142)
+                  </span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1.2 mi away</span>
+                </div>
+              </div>
+              <a href="../auth-login-register/LoginRegister.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Pro</span>
+              </a>
+            </article>
+
+            <!-- Provider 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXViIqgnHqlzPBXb_NMCxQT9PS_d7whlmT2IYCEeWFbBpZt2TqvCRw8om7wbBIbZtpGenARle7QgmX_OGjVsFSZNinAkU7TveaPKq-MalLQ0PDxI3q0COAWLmJWPNM5yHAbR9yKJAS0hXUZiNEUE1wKKRMWf1t62fi7J4p5brUopYPjYPjYFeWSThR1_jIS8N5II1GesSTUwHG4pB8jFwWXirzQ6HX1hajQej4JhUIFg0W5zLby6RiPKQ_" alt="Elena Rostova, Master Electrician" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Elena Rostova</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Master Electrician</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-[18px] text-accent-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.9 (118)
+                  </span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1.8 mi away</span>
+                </div>
+              </div>
+              <a href="../auth-login-register/LoginRegister.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Pro</span>
+              </a>
+            </article>
+
+            <!-- Provider 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuWihkP9oCzkAZpysBcGUXCID8SspVIxGeMazwfcWfjIG76KLii9SmdXILlRvQ-1A0gp8WOcIn3rmWIKzq99tWMTcAZaHwG-VvRQ4nZeDArn_Q9licsfEvXT_QO1XiHVTPJrAEbd-c3blloklhSpUsdh5YUzCtYZ1WmKUVm_2lji5mi893oOzu0jZ3_DkrfLD8Rx1Ud8uy-7UQxRjNnaECSSkAgh2wUgra0NBk8GM25Ih6m8p0az7j" alt="David Chen, Finish Carpenter" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">David Chen</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Finish Carpentry</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-[18px] text-accent-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.8 (96)
+                  </span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2.4 mi away</span>
+                </div>
+              </div>
+              <a href="../auth-login-register/LoginRegister.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Pro</span>
+              </a>
+            </article>
+
+            <!-- Provider 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDFEXBpwQxCvLTv4c7i_q_AYjARHfld7oAowqKtI5N0Ox6dG7Il124hbB08_CaUqSlyhsnOXV1A1mgVTmdsXUwKEj61atkOZhcCbR28oGAPKMGDjWn5ly5InQxaa64UXRzJtADe4X_66rOLIiXqDiZoVwZD1oCIwbhwojzsbfMkddtRJ575pjiCySnGYk6kaTTl_l0WF4A6jysaMGjdj1_LHPtY7DOLCrxXtzHtJ1Ig-QitoQo1NMtveMv" alt="Sofia Morales, Home Cleaning Specialist" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sofia Morales</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Home Cleaning</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-[18px] text-accent-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    5.0 (204)
+                  </span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">0.9 mi away</span>
+                </div>
+              </div>
+              <a href="../auth-login-register/LoginRegister.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Pro</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-deep-blue text-on-deep-blue py-section px-gutter-md sm:px-gutter-lg">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="font-headline text-headline-md text-on-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+          </div>
+          <p class="font-body text-body-md text-deep-blue-tint" data-design-text-token="body-md">
+            Trusted local help for plumbing, electrical, carpentry, and home care.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Services</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="#services" class="hover:underline">Plumbing</a></li>
+            <li><a href="#services" class="hover:underline">Electrical</a></li>
+            <li><a href="#services" class="hover:underline">Carpentry</a></li>
+            <li><a href="#services" class="hover:underline">Cleaning</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Company</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="#how-it-works" class="hover:underline">How it works</a></li>
+            <li><a href="#providers" class="hover:underline">Top-rated pros</a></li>
+            <li><a href="../auth-login-register/LoginRegister.html" class="hover:underline">Become a Provider</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-on-deep-blue" data-design-text-token="title-md">Support</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-deep-blue-tint">
+            <li><a href="#how-it-works" class="hover:underline">FAQ</a></li>
+            <li><a href="#contact" class="hover:underline">Contact us</a></li>
+            <li><a href="#top" class="hover:underline">Trust &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-[1200px] mx-auto mt-gutter-xl pt-gutter-lg border-t border-light-outline flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-label text-label-sm text-deep-blue-tint">
+        <span>© 2026 LocalFix. All rights reserved.</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="#top" class="hover:underline">Privacy Policy</a>
+          <a href="#top" class="hover:underline">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const useLocBtn = document.getElementById('use-location-btn');
+      const locInput = document.getElementById('hero-location-input');
+      if (useLocBtn && locInput) {
+        useLocBtn.addEventListener('click', function () {
+          locInput.value = 'Midtown, Seattle 98101';
+          locInput.focus();
+        });
+      }
+
+      const searchForm = document.getElementById('hero-search-form');
+      const searchFeedback = document.getElementById('search-feedback');
+      const serviceSelect = document.getElementById('hero-service-select');
+      if (searchForm && searchFeedback && serviceSelect && locInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const svc = serviceSelect.value;
+          const loc = locInput.value.trim() || 'your area';
+          searchFeedback.textContent = 'Showing verified ' + svc.toLowerCase() + ' pros near ' + loc + '.';
+          searchFeedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

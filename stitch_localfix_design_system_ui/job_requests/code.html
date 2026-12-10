@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Requests — LocalFix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header (Shared Provider Shell) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+        </span>
+        <span class="font-headline text-headline-md text-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+      </a>
+      <button id="sidebar-toggle-btn" type="button" aria-label="Open provider menu" aria-expanded="false" aria-controls="provider-sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Sidebar Navigation (Shared Provider Shell) -->
+    <aside id="provider-sidebar" class="hidden lg:flex lg:w-64 shrink-0 min-h-[1024px] bg-light-surface-card border-r border-light-outline-variant p-gutter-lg flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/Home.html" class="hidden lg:inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded">
+          <span class="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-deep-blue leading-none" data-design-text-token="headline-md">LocalFix</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Provider Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Provider navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../provider-dashboard/ProviderDashboard.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../provider-services/ProviderServices.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="#requests" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-deep-blue-tint text-deep-blue font-label text-label-lg inline-flex items-center justify-between gap-gutter-sm" data-design-text-token="label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_history</span>
+              <span>Job Requests</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-accent-orange text-on-accent-orange font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+          <a href="../provider-dashboard/ProviderDashboard.html#profile-documents" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhRwqHmqzvG4VY83e1IouDNTzEkcxiamncWlB7iBGW3EwDlFdynLmj7eC-tWzYvwFCO7Xipg3269aIAcbJz36T-ex4BLx1LBTaIY5i7avxq72uiPcMYvfdOSmlBKKAQCcWzuyzlUL0WRIIdP-jiS0jt2o1wJMxPLDtJA3HK_ai2Q5nbybTtuwMD9nxJWR3UsCUBcPMs8fdlaXKAo0bBIoOY72WMpOoKykXJVjw6_9uInXgsd1tfSMrjog" alt="Marcus Vance" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">Marcus Vance</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Plumbing · Seattle</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="requests" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <div>
+        <h1 class="font-headline text-headline-lg text-deep-blue" data-design-text-token="headline-lg">Job Requests</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Review incoming requests, contact confirmed customers, and update active job progress.
+        </p>
+      </div>
+
+      <!-- Status Tabs -->
+      <div role="tablist" aria-label="Job request status" class="flex flex-wrap p-gutter-xs rounded bg-light-surface-subtle gap-gutter-xs self-start">
+        <button type="button" role="tab" data-req-tab="pending" aria-selected="true" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card text-deep-blue shadow-sm font-label text-label-lg inline-flex items-center gap-gutter-xs">
+          <span data-design-text-token="label-lg">Pending</span>
+          <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm tabular-nums">3</span>
+        </button>
+        <button type="button" role="tab" data-req-tab="confirmed" aria-selected="false" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-xs">
+          <span data-design-text-token="label-lg">Confirmed</span>
+          <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm tabular-nums">2</span>
+        </button>
+        <button type="button" role="tab" data-req-tab="in-progress" aria-selected="false" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-xs">
+          <span data-design-text-token="label-lg">In Progress</span>
+          <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-status-in-progress text-on-status-in-progress font-label text-label-sm tabular-nums">1</span>
+        </button>
+        <button type="button" role="tab" data-req-tab="completed" aria-selected="false" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-xs">
+          <span data-design-text-token="label-lg">Completed</span>
+          <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-status-completed text-on-status-completed font-label text-label-sm tabular-nums">2</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: PENDING -->
+      <section data-req-panel="pending" role="tabpanel" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Pending Card 1 -->
+        <article data-request-card class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Main Drain Inspection</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Tue, Dec 8 · 4:30 PM – 5:30 PM</p>
+              </div>
+              <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Pending</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Ballard, Seattle · 4.0 mi away
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Slow drainage in basement floor drain after heavy rain. Customer requests camera check if needed.
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" data-accept-btn class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Accept</button>
+            <button type="button" data-reject-btn="Main Drain Inspection" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded border border-error text-error hover:bg-status-cancelled font-label text-label-lg" data-design-text-token="label-lg">Reject</button>
+          </footer>
+        </article>
+
+        <!-- Pending Card 2 -->
+        <article data-request-card class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kitchen Sink Leak Repair</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Wed, Dec 9 · 10:00 AM – 11:00 AM</p>
+              </div>
+              <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Pending</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Fremont, Seattle · 2.1 mi away
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Steady drip from the P-trap compression nut under a double-basin stainless sink.
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" data-accept-btn class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Accept</button>
+            <button type="button" data-reject-btn="Kitchen Sink Leak Repair" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded border border-error text-error hover:bg-status-cancelled font-label text-label-lg" data-design-text-token="label-lg">Reject</button>
+          </footer>
+        </article>
+
+        <!-- Pending Card 3 -->
+        <article data-request-card class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Water Heater Flush &amp; Check</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Thu, Dec 10 · 1:30 PM – 2:30 PM</p>
+              </div>
+              <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Pending</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Wallingford, Seattle · 3.2 mi away
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Annual sediment flush and anode rod inspection for a 50-gallon gas tank in garage.
+            </p>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" data-accept-btn class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Accept</button>
+            <button type="button" data-reject-btn="Water Heater Flush &amp; Check" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded border border-error text-error hover:bg-status-cancelled font-label text-label-lg" data-design-text-token="label-lg">Reject</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- TAB 2: CONFIRMED -->
+      <section data-req-panel="confirmed" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Confirmed Card 1 -->
+        <article class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bathroom Faucet Replacement</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Tue, Dec 8 · 2:00 PM – 3:00 PM</p>
+              </div>
+              <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-confirmed-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Confirmed</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Queen Anne, Seattle · 2.3 mi away
+            </p>
+            <p class="font-label text-label-md text-deep-blue inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              (206) 555-0192 · Hannah Kim
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Replace old two-handle vanity faucet with a new brushed nickel single-hole mixer (faucet already on site).
+            </p>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Start job</button>
+          </footer>
+        </article>
+
+        <!-- Confirmed Card 2 -->
+        <article class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Garbage Disposal Install</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Wed, Dec 9 · 1:00 PM – 2:30 PM</p>
+              </div>
+              <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-confirmed-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Confirmed</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Belltown, Seattle · 1.5 mi away
+            </p>
+            <p class="font-label text-label-md text-deep-blue inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              (206) 555-0134 · Omar Patel
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Remove jammed 1/2 HP unit and install replacement 3/4 HP disposal with dishwasher drain hookup.
+            </p>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Start job</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- TAB 3: IN PROGRESS -->
+      <section data-req-panel="in-progress" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kitchen Sink Leak Repair</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Tue, Dec 8 · 11:30 AM – 12:30 PM</p>
+              </div>
+              <span data-component-id="badge-status-in-progress" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-in-progress text-on-status-in-progress shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-in-progress-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">In Progress</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              South Lake Union, Seattle · 1.4 mi away
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Replacing corroded copper shutoff valve under kitchen sink and testing water pressure.
+            </p>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Mark completed</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- TAB 4: COMPLETED -->
+      <section data-req-panel="completed" role="tabpanel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Water Heater Flush</h2>
+                <p class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">Tue, Dec 8 · 9:00 AM – 10:00 AM</p>
+              </div>
+              <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed shrink-0">
+                <span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Completed</span>
+              </span>
+            </header>
+            <p class="font-label text-label-md text-light-on-surface-variant inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+              Capitol Hill, Seattle · 1.1 mi away
+            </p>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Completed full tank flush and pressure relief valve test. Customer rated 5.0★.
+            </p>
+          </div>
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between font-label text-label-md text-deep-blue tabular-nums">
+            <span>Payout</span>
+            <span>$140.00</span>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Reject Confirmation Modal -->
+  <div id="reject-modal-backdrop" class="hidden fixed inset-0 z-40 bg-light-on-surface/40 p-gutter-md flex items-center justify-center">
+    <div role="dialog" aria-modal="true" aria-labelledby="reject-modal-title" class="w-full max-w-md bg-light-surface-card rounded-md border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-status-cancelled text-on-status-cancelled flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+          </span>
+          <div>
+            <h2 id="reject-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reject job request?</h2>
+            <p id="reject-modal-job" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Main Drain Inspection</p>
+          </div>
+        </div>
+        <button id="close-reject-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Reason for declining</span>
+        <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+          <option>Schedule conflict</option>
+          <option>Outside my service area</option>
+          <option>Missing required equipment/parts</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="cancel-reject-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Keep request</button>
+        <button id="confirm-reject-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-error text-on-error hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Confirm reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const sidebar = document.getElementById('provider-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Tabs
+      const tabs = document.querySelectorAll('[data-req-tab]');
+      const panels = document.querySelectorAll('[data-req-panel]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-req-tab');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-card text-deep-blue shadow-sm font-label text-label-lg inline-flex items-center gap-gutter-xs'
+              : 'min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-xs';
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('hidden', p.getAttribute('data-req-panel') !== target);
+          });
+        });
+      });
+
+      // Reject confirmation modal
+      const rejectBackdrop = document.getElementById('reject-modal-backdrop');
+      const rejectJobTitle = document.getElementById('reject-modal-job');
+      const closeRejectBtn = document.getElementById('close-reject-btn');
+      const cancelRejectBtn = document.getElementById('cancel-reject-btn');
+      const confirmRejectBtn = document.getElementById('confirm-reject-btn');
+      let pendingCardToReject = null;
+
+      document.querySelectorAll('[data-reject-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pendingCardToReject = btn.closest('[data-request-card]');
+          rejectJobTitle.textContent = btn.getAttribute('data-reject-btn');
+          rejectBackdrop.classList.remove('hidden');
+        });
+      });
+
+      function closeRejectModal() {
+        rejectBackdrop.classList.add('hidden');
+        pendingCardToReject = null;
+      }
+
+      closeRejectBtn.addEventListener('click', closeRejectModal);
+      cancelRejectBtn.addEventListener('click', closeRejectModal);
+      confirmRejectBtn.addEventListener('click', function () {
+        if (pendingCardToReject) {
+          pendingCardToReject.remove();
+        }
+        closeRejectModal();
+      });
+
+      document.querySelectorAll('[data-accept-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('[data-request-card]');
+          if (card) {
+            const badge = card.querySelector('[role="status"]');
+            if (badge) {
+              badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed shrink-0';
+              badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-confirmed-dot" aria-hidden="true"></span><span class="font-label text-label-md">Confirmed</span>';
+            }
+            btn.textContent = 'Accepted';
+            btn.disabled = true;
+            btn.className = 'flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface-subtle text-light-on-surface-variant font-label text-label-lg cursor-not-allowed';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

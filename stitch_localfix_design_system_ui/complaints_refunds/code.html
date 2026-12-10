@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaints &amp; Refunds — LocalFix Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header (Dark Blue) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-deep-blue text-on-deep-blue px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-deep-blue" data-design-text-token="headline-md">LocalFix Admin</span>
+      </a>
+      <button id="admin-sidebar-toggle" type="button" aria-label="Open admin menu" aria-expanded="false" aria-controls="admin-sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded text-on-deep-blue hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Dark Blue Left Sidebar (Shared Admin Shell) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 shrink-0 min-h-[1024px] bg-deep-blue text-on-deep-blue p-gutter-lg flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/Home.html" class="hidden lg:inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-orange rounded">
+          <span class="w-10 h-10 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-deep-blue leading-none" data-design-text-token="headline-md">LocalFix</span>
+            <span class="font-label text-label-sm text-deep-blue-tint" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#awaiting-approval" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center justify-between gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              <span>Providers</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-accent-orange text-on-accent-orange font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="../admin-users/ManageUsers.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html#charts" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-deep-blue-tint hover:bg-light-on-primary-container hover:text-on-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span>Bookings</span>
+          </a>
+          <a href="#complaints" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-on-primary-container text-on-deep-blue font-label text-label-lg inline-flex items-center justify-between gap-gutter-sm" data-design-text-token="label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+              <span>Disputes</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-on-primary-container flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-on-primary-container text-on-deep-blue flex items-center justify-center font-label text-label-md shrink-0">AD</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-deep-blue truncate" data-design-text-token="label-md">Alex Rivera</span>
+          <span class="font-label text-label-sm text-deep-blue-tint truncate" data-design-text-token="label-sm">Operations Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="complaints" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <div>
+        <h1 class="font-headline text-headline-lg text-deep-blue" data-design-text-token="headline-lg">Complaints and Refunds</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Select any complaint row to inspect booking details, add a resolution note, or issue a refund.
+        </p>
+      </div>
+
+      <!-- Full-Width Table + Detail Panel Below -->
+      <div class="flex flex-col gap-gutter-lg">
+
+        <!-- Complaints Table -->
+        <section class="w-full bg-light-surface-card rounded-md border border-light-outline-variant shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface">
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">ID</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Booking</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Raised by</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Issue summary</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Date</th>
+                </tr>
+              </thead>
+              <tbody id="complaints-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Row 1: Open (Selected by default) -->
+                <tr data-complaint-row data-id="CMP-1042" data-booking="BK-8821 · Pipe Leak Repair" data-provider="Marcus Vance (Plumbing)" data-raised-by="Hannah Kim" data-amount="$90.00" data-date="Dec 7, 2026" data-status="Open" data-description="The shutoff valve under the kitchen sink is still dripping slowly an hour after the visit ended. Requesting a follow-up fix or partial refund." class="bg-deep-blue-tint cursor-pointer transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">CMP-1042</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">BK-8821</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Hannah Kim</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Slow drip persisted after repair</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-complaint-badge class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending">
+                      <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 7</td>
+                </tr>
+
+                <!-- Row 2: In Review -->
+                <tr data-complaint-row data-id="CMP-1039" data-booking="BK-8794 · EV Charger Install" data-provider="Elena Rostova (Electrical)" data-raised-by="Omar Patel" data-amount="$195.00" data-date="Dec 6, 2026" data-status="In Review" data-description="Provider arrived 55 minutes late without prior notice, causing me to miss part of my workday. Asking for the $15 dispatch fee to be waived." class="hover:bg-light-surface cursor-pointer transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">CMP-1039</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">BK-8794</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Omar Patel</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Late arrival without notice</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-complaint-badge class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-in-progress text-on-status-in-progress">
+                      <span class="w-2 h-2 rounded-full bg-status-in-progress-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">In Review</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 6</td>
+                </tr>
+
+                <!-- Row 3: Open -->
+                <tr data-complaint-row data-id="CMP-1035" data-booking="BK-8760 · Pantry Shelving Mount" data-provider="David Chen (Carpentry)" data-raised-by="Rachel Green" data-amount="$150.00" data-date="Dec 5, 2026" data-status="Open" data-description="Top shelf bracket feels slightly loose when loaded. Would appreciate a quick tightening visit." class="hover:bg-light-surface cursor-pointer transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">CMP-1035</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">BK-8760</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Rachel Green</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Loose shelf bracket</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-complaint-badge class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending">
+                      <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 5</td>
+                </tr>
+
+                <!-- Row 4: Resolved -->
+                <tr data-complaint-row data-id="CMP-1028" data-booking="BK-8712 · 2-Bedroom Deep Clean" data-provider="Sofia Morales (Cleaning)" data-raised-by="Liam Brooks" data-amount="$110.00" data-date="Dec 3, 2026" data-status="Resolved" data-description="Duplicate booking protection fee appeared on my receipt. Support confirmed and refunded the $5 duplicate charge." class="hover:bg-light-surface cursor-pointer transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">CMP-1028</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">BK-8712</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Liam Brooks</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Duplicate fee on receipt</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-complaint-badge class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                      <span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Resolved</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Dec 3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Complaint Detail Panel -->
+        <aside id="complaint-detail-panel" class="w-full bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <div>
+              <span id="detail-id" class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">CMP-1042</span>
+              <h2 id="detail-booking" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">BK-8821 · Pipe Leak Repair</h2>
+            </div>
+            <span id="detail-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending shrink-0">
+              <span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Booking Details Summary -->
+              <div class="rounded bg-light-surface border border-light-outline-variant p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Customer</span>
+                  <span id="detail-customer" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Hannah Kim</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Provider</span>
+                  <span id="detail-provider" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Marcus Vance (Plumbing)</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Date</span>
+                  <span id="detail-date" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">Dec 7, 2026</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Amount paid</span>
+                  <span id="detail-amount" class="font-label text-label-md text-deep-blue tabular-nums" data-design-text-token="label-md">$90.00</span>
+                </div>
+              </div>
+
+              <!-- Customer's Description -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Customer&#39;s description</span>
+                <p id="detail-description" class="font-body text-body-md text-light-on-surface-variant rounded border border-light-outline-variant bg-light-surface p-gutter-md" data-design-text-token="body-md">
+                  The shutoff valve under the kitchen sink is still dripping slowly an hour after the visit ended. Requesting a follow-up fix or partial refund.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Resolution Note Field -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Resolution note</span>
+                <textarea id="resolution-note" rows="4" placeholder="Document refund amount, follow-up visit, or admin decision..." class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none"></textarea>
+              </label>
+
+              <!-- Action Feedback Banner -->
+              <div id="action-feedback" role="status" class="hidden rounded p-gutter-sm bg-status-completed text-on-status-completed font-label text-label-md"></div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <button id="btn-issue-refund" type="button" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg shadow-sm" data-design-text-token="label-lg">Issue refund</button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button id="btn-reject-complaint" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-error text-error hover:bg-status-cancelled font-label text-label-md" data-design-text-token="label-md">Reject complaint</button>
+                  <button id="btn-mark-resolved" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">Mark resolved</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('admin-sidebar-toggle');
+      const sidebar = document.getElementById('admin-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const rows = document.querySelectorAll('[data-complaint-row]');
+      let selectedRow = rows[0];
+
+      const detailId = document.getElementById('detail-id');
+      const detailBooking = document.getElementById('detail-booking');
+      const detailCustomer = document.getElementById('detail-customer');
+      const detailProvider = document.getElementById('detail-provider');
+      const detailDate = document.getElementById('detail-date');
+      const detailAmount = document.getElementById('detail-amount');
+      const detailDesc = document.getElementById('detail-description');
+      const detailBadge = document.getElementById('detail-status-badge');
+      const feedback = document.getElementById('action-feedback');
+      const noteInput = document.getElementById('resolution-note');
+
+      function applyBadgeStyle(el, status) {
+        if (!el) return;
+        if (status === 'Open') {
+          el.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending shrink-0';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true"></span><span class="font-label text-label-sm">Open</span>';
+        } else if (status === 'In Review') {
+          el.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-in-progress text-on-status-in-progress shrink-0';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-in-progress-dot" aria-hidden="true"></span><span class="font-label text-label-sm">In Review</span>';
+        } else {
+          el.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed shrink-0';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-status-completed-dot" aria-hidden="true"></span><span class="font-label text-label-sm">Resolved</span>';
+        }
+      }
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('bg-deep-blue-tint'); });
+          row.classList.add('bg-deep-blue-tint');
+          selectedRow = row;
+
+          detailId.textContent = row.getAttribute('data-id');
+          detailBooking.textContent = row.getAttribute('data-booking');
+          detailCustomer.textContent = row.getAttribute('data-raised-by');
+          detailProvider.textContent = row.getAttribute('data-provider');
+          detailDate.textContent = row.getAttribute('data-date');
+          detailAmount.textContent = row.getAttribute('data-amount');
+          detailDesc.textContent = row.getAttribute('data-description');
+          applyBadgeStyle(detailBadge, row.getAttribute('data-status'));
+          feedback.classList.add('hidden');
+          noteInput.value = '';
+        });
+      });
+
+      function resolveSelected(message) {
+        if (!selectedRow) return;
+        selectedRow.setAttribute('data-status', 'Resolved');
+        applyBadgeStyle(selectedRow.querySelector('[data-complaint-badge]'), 'Resolved');
+        applyBadgeStyle(detailBadge, 'Resolved');
+        feedback.textContent = message;
+        feedback.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-issue-refund').addEventListener('click', function () {
+        resolveSelected('Refund issued and complaint marked Resolved.');
+      });
+      document.getElementById('btn-reject-complaint').addEventListener('click', function () {
+        resolveSelected('Complaint rejected and closed.');
+      });
+      document.getElementById('btn-mark-resolved').addEventListener('click', function () {
+        resolveSelected('Complaint marked as Resolved.');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Profile — LocalFix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-blue': '#1F4E79',
+        'on-deep-blue': '#FFFFFF',
+        'deep-blue-tint': '#E9F1FF',
+        'on-deep-blue-tint': '#003257',
+        'accent-orange': '#F28C28',
+        'on-accent-orange': '#181C1E',
+        'accent-orange-hover': '#D8780F',
+        'on-accent-orange-hover': '#181C1E',
+        'accent-orange-tint': '#FFEDE3',
+        'on-accent-orange-tint': '#6E3900',
+        'status-pending': '#FEF3C7',
+        'on-status-pending': '#713F12',
+        'status-pending-dot': '#EAB308',
+        'status-confirmed': '#DBE1FF',
+        'on-status-confirmed': '#002A78',
+        'status-confirmed-dot': '#2563EB',
+        'status-in-progress': '#EADDFF',
+        'on-status-in-progress': '#3F008E',
+        'status-in-progress-dot': '#7C3AED',
+        'status-completed': '#DCFCE7',
+        'on-status-completed': '#003914',
+        'status-completed-dot': '#16A34A',
+        'status-cancelled': '#FFDAD6',
+        'on-status-cancelled': '#690005',
+        'status-cancelled-dot': '#DC2626',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9F1FF',
+        'light-on-primary-container': '#003257',
+        'light-surface': '#F5F8FB',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EEF1F4',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#43474A',
+        'light-outline': '#74787A',
+        'light-outline-variant': '#DEE3EC',
+        'dark-primary': '#A0CAFC',
+        'dark-on-primary': '#003257',
+        'dark-primary-container': '#184974',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-surface': '#111417',
+        'dark-surface-card': '#181C1E',
+        'dark-surface-subtle': '#2C3138',
+        'dark-on-surface': '#EEF1F4',
+        'dark-on-surface-variant': '#C2C7D0',
+        'dark-outline': '#8C9199',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header (Shared Provider Shell) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_repair_service</span>
+        </span>
+        <span class="font-headline text-headline-md text-deep-blue" data-design-text-token="headline-md">LocalFix</span>
+      </a>
+      <button id="sidebar-toggle-btn" type="button" aria-label="Open provider menu" aria-expanded="false" aria-controls="provider-sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Sidebar Navigation (Shared Provider Shell) -->
+    <aside id="provider-sidebar" class="hidden lg:flex lg:w-64 shrink-0 min-h-[1024px] bg-light-surface-card border-r border-light-outline-variant p-gutter-lg flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/Home.html" class="hidden lg:inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded">
+          <span class="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_repair_service</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-deep-blue leading-none" data-design-text-token="headline-md">LocalFix</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Provider Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Provider navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../provider-dashboard/ProviderDashboard.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../provider-services/ProviderServices.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="../provider-job-requests/JobRequests.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface hover:text-deep-blue font-label text-label-lg inline-flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_history</span>
+              <span>Job Requests</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-accent-orange text-on-accent-orange font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+          <a href="#profile" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-deep-blue-tint text-deep-blue font-label text-label-lg inline-flex items-center gap-gutter-sm" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhRwqHmqzvG4VY83e1IouDNTzEkcxiamncWlB7iBGW3EwDlFdynLmj7eC-tWzYvwFCO7Xipg3269aIAcbJz36T-ex4BLx1LBTaIY5i7avxq72uiPcMYvfdOSmlBKKAQCcWzuyzlUL0WRIIdP-jiS0jt2o1wJMxPLDtJA3HK_ai2Q5nbybTtuwMD9nxJWR3UsCUBcPMs8fdlaXKAo0bBIoOY72WMpOoKykXJVjw6_9uInXgsd1tfSMrjog" alt="Marcus Vance" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">Marcus Vance</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Plumbing · Seattle</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="profile" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <div>
+        <h1 class="font-headline text-headline-lg text-deep-blue" data-design-text-token="headline-lg">Provider Profile</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Manage your public profile, contact details, service area, and account security.
+        </p>
+      </div>
+
+      <!-- Top Profile Card: Large Avatar + Change Photo + Verified Badge -->
+      <section class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <img id="profile-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDhRwqHmqzvG4VY83e1IouDNTzEkcxiamncWlB7iBGW3EwDlFdynLmj7eC-tWzYvwFCO7Xipg3269aIAcbJz36T-ex4BLx1LBTaIY5i7avxq72uiPcMYvfdOSmlBKKAQCcWzuyzlUL0WRIIdP-jiS0jt2o1wJMxPLDtJA3HK_ai2Q5nbybTtuwMD9nxJWR3UsCUBcPMs8fdlaXKAo0bBIoOY72WMpOoKykXJVjw6_9uInXgsd1tfSMrjog" alt="Marcus Vance profile photo" class="w-24 h-24 rounded-full object-cover border-2 border-deep-blue shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Marcus Vance</h2>
+              <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Verified</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Licensed Plumber · 8 years experience · Seattle, WA
+            </p>
+          </div>
+        </div>
+
+        <label class="self-start sm:self-center inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Change photo</span>
+          <input id="avatar-file-input" type="file" accept="image/*" class="sr-only">
+        </label>
+      </section>
+
+      <form id="profile-form" class="flex flex-col gap-gutter-lg">
+
+        <!-- Section 1: Personal Details -->
+        <section class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Personal details</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+              <input type="text" value="Marcus Vance" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone number</span>
+              <input type="tel" inputmode="numeric" value="(206) 555-0174" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface tabular-nums focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</span>
+            <input type="email" inputmode="email" value="marcus.vance@localfix.app" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+          </label>
+        </section>
+
+        <!-- Section 2: Business Details -->
+        <section class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Business details</h2>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bio</span>
+            <textarea rows="3" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">Licensed residential plumber with 8+ years of experience in leak detection, water heater maintenance, and kitchen/bath fixture installations across Seattle.</textarea>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Languages</span>
+              <input type="text" value="English, Spanish" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Service area</span>
+              <input type="text" value="Capitol Hill, Ballard, Queen Anne, Fremont" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 3: Change Password -->
+        <section class="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Change password</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Current password</span>
+              <input type="password" autocomplete="current-password" placeholder="••••••••" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">New password</span>
+              <input id="new-password" type="password" autocomplete="new-password" placeholder="Min. 8 characters" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Confirm new password</span>
+              <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter password" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface placeholder:text-light-outline focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <!-- Save Feedback Banner -->
+        <div id="profile-saved-banner" role="status" class="hidden rounded-md p-gutter-md bg-status-completed text-on-status-completed flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Profile changes saved!</span>
+        </div>
+
+        <!-- Bottom Action Bar: Save changes & Cancel -->
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-gutter-sm">
+          <button type="reset" class="min-h-[48px] px-gutter-xl py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-[48px] px-gutter-xl py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue shadow-sm font-label text-label-lg" data-design-text-token="label-lg">Save changes</button>
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const sidebar = document.getElementById('provider-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const form = document.getElementById('profile-form');
+      const banner = document.getElementById('profile-saved-banner');
+      if (form && banner) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          banner.classList.remove('hidden');
+        });
+        form.addEventListener('reset', function () {
+          banner.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
