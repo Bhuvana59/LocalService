@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "reset-admin-password": "node scripts/create-admin.js --reset-password"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

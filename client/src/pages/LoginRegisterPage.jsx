@@ -103,7 +103,12 @@ export default function LoginRegisterPage() {
     } catch (err) {
       const data = err.response?.data;
       if (data?.errors) setLoginErrors(data.errors);
-      setApiError(data?.message || 'Unable to log in. Please check your credentials.');
+      setApiError(
+        data?.message ||
+          (!err.response
+            ? 'Cannot reach the LocalFix API. Start the server and check its configured URL.'
+            : 'Unable to log in. Please check your credentials.')
+      );
     } finally {
       setSubmitting(false);
     }

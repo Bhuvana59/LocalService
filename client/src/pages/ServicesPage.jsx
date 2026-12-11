@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 const API_ORIGIN = (
@@ -58,6 +59,7 @@ function getRequestErrorMessage(error, fallback) {
 
 export default function ServicesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
   const initialLocation = searchParams.get('location') || '';
   const categoryFromUrl = searchParams.get('category') || '';
   const [categories, setCategories] = useState([]);
@@ -68,11 +70,15 @@ export default function ServicesPage() {
   const [minimumRating, setMinimumRating] = useState('0');
   const [maximumPrice, setMaximumPrice] = useState(null);
   const [radius, setRadius] = useState(25);
+  const [verifiedOnly, setVerifiedOnly] = useState(true);
   const [sort, setSort] = useState(
     () => (parseCoordinates(initialLocation) ? 'nearest' : 'top_rated')
   );
   const [coordinates, setCoordinates] = useState(() =>
     parseCoordinates(initialLocation)
+  );
+  const [locationInput, setLocationInput] = useState(() =>
+    parseCoordinates(initialLocation) ? initialLocation : ''
   );
   const [locationLabel, setLocationLabel] = useState(initialLocation);
   const [locationError, setLocationError] = useState('');
@@ -82,6 +88,15 @@ export default function ServicesPage() {
   const [categoriesError, setCategoriesError] = useState('');
   const [providersError, setProvidersError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [reviewProvider, setReviewProvider] = useState(null);
+  const [providerReviews, setProviderReviews] = useState([]);
+  const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewLoadingError, setReviewLoadingError] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewFeedback, setReviewFeedback] = useState(null);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const reviewRequestId = useRef(0);
 
   useEffect(() => {
     setSelectedCategory(categoryFromUrl);
@@ -129,6 +144,7 @@ export default function ServicesPage() {
       const params = new URLSearchParams();
       if (selectedCategory) params.set('category', selectedCategory);
       params.set('sort', sort);
+      params.set('verified_only', String(verifiedOnly));
       if (coordinates) {
         params.set('lat', String(coordinates.latitude));
         params.set('lng', String(coordinates.longitude));
@@ -160,7 +176,7 @@ export default function ServicesPage() {
     return () => {
       ignore = true;
     };
-  }, [selectedCategory, coordinates, radius, sort, reloadKey]);
+  }, [selectedCategory, coordinates, radius, sort, verifiedOnly, reloadKey]);
 
   const filteredProviders = useMemo(() => {
     const query = searchText.trim().toLowerCase();
@@ -204,17 +220,47 @@ export default function ServicesPage() {
         setLocationLabel(
           `${nextCoordinates.latitude.toFixed(5)}, ${nextCoordinates.longitude.toFixed(5)}`
         );
+        setLocationInput(
+          `${nextCoordinates.latitude.toFixed(5)}, ${nextCoordinates.longitude.toFixed(5)}`
+        );
         setSort((currentSort) =>
           currentSort === 'top_rated' ? 'nearest' : currentSort
         );
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.set(
+          'location',
+          `${nextCoordinates.latitude.toFixed(5)}, ${nextCoordinates.longitude.toFixed(5)}`
+        );
+        setSearchParams(nextParams, { replace: true });
         setLocating(false);
       },
       () => {
-        setLocationError('Location permission was denied. Allow location access or continue without distance filtering.');
+        setLocationError('Location permission was denied. Allow access or enter coordinates manually.');
         setLocating(false);
       },
       { timeout: 8000 }
     );
+  }
+
+  function setManualLocation(event) {
+    event.preventDefault();
+    const nextCoordinates = parseCoordinates(locationInput);
+    if (!nextCoordinates) {
+      setLocationError('Enter valid coordinates as latitude, longitude.');
+      return;
+    }
+
+    const label = `${nextCoordinates.latitude.toFixed(5)}, ${nextCoordinates.longitude.toFixed(5)}`;
+    setCoordinates(nextCoordinates);
+    setLocationLabel(label);
+    setSort((currentSort) =>
+      currentSort === 'top_rated' ? 'nearest' : currentSort
+    );
+    setLocationError('');
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('location', label);
+    setSearchParams(nextParams, { replace: true });
   }
 
   function resetFilters() {
@@ -223,6 +269,7 @@ export default function ServicesPage() {
     setMinimumRating('0');
     setMaximumPrice(null);
     setRadius(25);
+    setVerifiedOnly(true);
     setSort(coordinates ? 'nearest' : 'top_rated');
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('category');
@@ -240,6 +287,79 @@ export default function ServicesPage() {
     setSearchParams(nextParams, { replace: true });
   }
 
+  async function openProviderReviews(provider) {
+    const requestId = reviewRequestId.current + 1;
+    reviewRequestId.current = requestId;
+    setReviewProvider(provider);
+    setProviderReviews([]);
+    setReviewLoadingError('');
+    setReviewFeedback(null);
+    setReviewRating(5);
+    setReviewComment('');
+    setReviewLoading(true);
+
+    try {
+      const response = await api.get(`/providers/${provider.id}/reviews`);
+      if (!Array.isArray(response.data?.reviews)) {
+        throw new Error('The server returned an invalid review list.');
+      }
+      if (reviewRequestId.current === requestId) {
+        setProviderReviews(response.data.reviews);
+      }
+    } catch (error) {
+      if (reviewRequestId.current === requestId) {
+        setReviewLoadingError(
+          getRequestErrorMessage(error, 'Unable to load reviews. Please try again.')
+        );
+      }
+    } finally {
+      if (reviewRequestId.current === requestId) {
+        setReviewLoading(false);
+      }
+    }
+  }
+
+  function closeProviderReviews() {
+    reviewRequestId.current += 1;
+    setReviewProvider(null);
+    setProviderReviews([]);
+    setReviewLoadingError('');
+    setReviewFeedback(null);
+  }
+
+  async function submitProviderReview(event) {
+    event.preventDefault();
+    if (!reviewProvider || user?.role !== 'customer' || reviewSubmitting) return;
+
+    setReviewSubmitting(true);
+    setReviewFeedback(null);
+    try {
+      const response = await api.post(
+        `/providers/${reviewProvider.id}/reviews`,
+        { rating: reviewRating, comment: reviewComment }
+      );
+      setProviderReviews((current) => [response.data.review, ...current]);
+      setProviders((current) =>
+        current.map((provider) =>
+          provider.id === reviewProvider.id
+            ? { ...provider, ...response.data.provider }
+            : provider
+        )
+      );
+      setReviewFeedback({ type: 'success', text: response.data.message });
+      setReviewComment('');
+    } catch (error) {
+      setReviewFeedback({
+        type: 'error',
+        text:
+          error.response?.data?.message ||
+          'Unable to submit your review. Please try again.',
+      });
+    } finally {
+      setReviewSubmitting(false);
+    }
+  }
+
   const activeCategory = categories.find(
     (category) => category.slug === selectedCategory || category.name === selectedCategory
   );
@@ -250,7 +370,7 @@ export default function ServicesPage() {
         <header>
           <h1 className="font-headline text-headline-lg text-deep-blue">Local Services</h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Browse verified pros nearby, compare starting prices, and find the right specialist.
+            Browse local pros nearby, compare starting prices, and find the right specialist.
           </p>
         </header>
 
@@ -326,6 +446,31 @@ export default function ServicesPage() {
                 {locating ? 'Locating…' : 'Use my location'}
               </button>
             </div>
+            <form
+              onSubmit={setManualLocation}
+              className="flex flex-col sm:flex-row sm:items-end gap-gutter-sm"
+            >
+              <label className="flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Or enter coordinates
+                </span>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={locationInput}
+                  onChange={(event) => setLocationInput(event.target.value)}
+                  placeholder="Latitude, longitude"
+                  aria-label="Location coordinates"
+                  className={`${inputClass} sm:w-56`}
+                />
+              </label>
+              <button
+                type="submit"
+                className="min-h-[44px] px-gutter-md rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-md"
+              >
+                Set location
+              </button>
+            </form>
             {locationError && (
               <p role="alert" className="font-body text-body-md text-error">
                 {locationError}
@@ -452,14 +597,16 @@ export default function ServicesPage() {
                 <span className="font-label text-label-md text-light-on-surface">Verified only</span>
                 <input
                   type="checkbox"
-                  checked
-                  disabled
+                  checked={verifiedOnly}
+                  onChange={(event) => setVerifiedOnly(event.target.checked)}
                   aria-describedby="verified-only-help"
                   className="w-5 h-5 rounded text-deep-blue focus:ring-deep-blue"
                 />
               </label>
               <p id="verified-only-help" className="mt-gutter-xs font-body text-body-md text-light-on-surface-variant">
-                Search results include approved providers only.
+                {verifiedOnly
+                  ? 'Only approved providers are shown.'
+                  : 'Unapproved providers may also appear; check their status before choosing.'}
               </p>
             </div>
           </aside>
@@ -500,7 +647,7 @@ export default function ServicesPage() {
               </div>
             ) : loadingProviders ? (
               <div role="status" className="rounded-md border border-light-outline-variant bg-light-surface-card p-gutter-xl text-center text-light-on-surface-variant">
-                Loading verified providers…
+                Loading providers…
               </div>
             ) : filteredProviders.length === 0 ? (
               <div className="bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
@@ -542,11 +689,27 @@ export default function ServicesPage() {
                             <h3 className="font-title text-title-lg text-light-on-surface">
                               {provider.full_name}
                             </h3>
-                            <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-completed text-on-status-completed">
+                            <span
+                              className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${
+                                provider.verification_status === 'approved'
+                                  ? 'bg-status-completed text-on-status-completed'
+                                  : provider.verification_status === 'rejected'
+                                    ? 'bg-status-cancelled text-on-status-cancelled'
+                                    : 'bg-status-pending text-on-status-pending'
+                              }`}
+                            >
                               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                                verified_user
+                                {provider.verification_status === 'approved'
+                                  ? 'verified_user'
+                                  : 'schedule'}
                               </span>
-                              <span className="font-label text-label-sm">Verified</span>
+                              <span className="font-label text-label-sm">
+                                {provider.verification_status === 'approved'
+                                  ? 'Verified'
+                                  : provider.verification_status === 'rejected'
+                                    ? 'Not verified'
+                                    : 'Pending review'}
+                              </span>
                             </span>
                           </div>
                           <p className="font-body text-body-md text-light-on-surface-variant">
@@ -591,15 +754,24 @@ export default function ServicesPage() {
                         </div>
                       </div>
 
-                      <div className="shrink-0 sm:text-right border-t sm:border-t-0 border-light-outline-variant pt-gutter-md sm:pt-0">
-                        <span className="block font-label text-label-sm text-light-on-surface-variant">
-                          Starting price
-                        </span>
-                        <span className="font-headline text-headline-md text-deep-blue tabular-nums">
-                          {provider.starting_price == null
-                            ? 'Price unavailable'
-                            : formatCurrency(provider.starting_price)}
-                        </span>
+                      <div className="shrink-0 flex flex-col gap-gutter-sm border-t sm:border-t-0 border-light-outline-variant pt-gutter-md sm:pt-0 sm:text-right">
+                        <div>
+                          <span className="block font-label text-label-sm text-light-on-surface-variant">
+                            Starting price
+                          </span>
+                          <span className="font-headline text-headline-md text-deep-blue tabular-nums">
+                            {provider.starting_price == null
+                              ? 'Price unavailable'
+                              : formatCurrency(provider.starting_price)}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => openProviderReviews(provider)}
+                          className="min-h-[40px] px-gutter-md rounded border border-deep-blue text-deep-blue hover:bg-deep-blue-tint font-label text-label-md"
+                        >
+                          Reviews &amp; rate
+                        </button>
                       </div>
                     </article>
                   );
@@ -609,6 +781,154 @@ export default function ServicesPage() {
           </section>
         </div>
       </div>
+      {reviewProvider && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-gutter-md">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="provider-reviews-title"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-md bg-light-surface-card p-gutter-lg shadow-xl"
+          >
+            <header className="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2
+                  id="provider-reviews-title"
+                  className="font-headline text-headline-md text-deep-blue"
+                >
+                  Reviews for {reviewProvider.full_name}
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  Customers can submit one review per provider.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeProviderReviews}
+                aria-label="Close reviews"
+                className="min-h-[40px] min-w-[40px] rounded text-light-on-surface-variant hover:bg-light-surface-subtle"
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </header>
+
+            <div className="mt-gutter-lg flex flex-col gap-gutter-sm">
+              {reviewLoading ? (
+                <p role="status" className="text-body-md text-light-on-surface-variant">
+                  Loading reviews…
+                </p>
+              ) : reviewLoadingError ? (
+                <p role="alert" className="text-body-md text-error">
+                  {reviewLoadingError}
+                </p>
+              ) : providerReviews.length === 0 ? (
+                <p className="text-body-md text-light-on-surface-variant">
+                  No reviews yet. Be the first to share your experience.
+                </p>
+              ) : (
+                providerReviews.map((review) => (
+                  <article
+                    key={review.id}
+                    className="rounded border border-light-outline-variant p-gutter-md"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                      <span className="font-label text-label-md text-light-on-surface">
+                        {review.customer_name}
+                      </span>
+                      <time
+                        dateTime={review.created_at}
+                        className="font-body text-body-sm text-light-on-surface-variant"
+                      >
+                        {new Date(review.created_at).toLocaleDateString()}
+                      </time>
+                    </div>
+                    <p className="mt-gutter-xs font-label text-label-md text-accent-orange">
+                      {review.rating} / 5 stars
+                    </p>
+                    {review.comment && (
+                      <p className="mt-gutter-xs whitespace-pre-wrap font-body text-body-md text-light-on-surface">
+                        {review.comment}
+                      </p>
+                    )}
+                  </article>
+                ))
+              )}
+            </div>
+
+            {user?.role === 'customer' ? (
+              <form
+                onSubmit={submitProviderReview}
+                className="mt-gutter-lg flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg"
+              >
+                <h3 className="font-title text-title-md text-light-on-surface">
+                  Write a review
+                </h3>
+                <label className="flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-md text-light-on-surface">
+                    Your rating
+                  </span>
+                  <select
+                    value={reviewRating}
+                    onChange={(event) => setReviewRating(Number(event.target.value))}
+                    className={inputClass}
+                  >
+                    <option value={5}>5 - Excellent</option>
+                    <option value={4}>4 - Good</option>
+                    <option value={3}>3 - Average</option>
+                    <option value={2}>2 - Poor</option>
+                    <option value={1}>1 - Very poor</option>
+                  </select>
+                </label>
+                <label className="flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-md text-light-on-surface">
+                    Comment (optional)
+                  </span>
+                  <textarea
+                    value={reviewComment}
+                    onChange={(event) => setReviewComment(event.target.value)}
+                    maxLength={2000}
+                    rows={4}
+                    className="w-full rounded border border-light-outline-variant bg-light-surface-card px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none"
+                  />
+                </label>
+                {reviewFeedback && (
+                  <p
+                    role={reviewFeedback.type === 'error' ? 'alert' : 'status'}
+                    className={
+                      reviewFeedback.type === 'error'
+                        ? 'font-body text-body-md text-error'
+                        : 'font-body text-body-md text-status-completed'
+                    }
+                  >
+                    {reviewFeedback.text}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={reviewSubmitting || Boolean(reviewFeedback?.type === 'success')}
+                  className="self-start min-h-[44px] rounded bg-deep-blue px-gutter-lg font-label text-label-md text-on-deep-blue hover:bg-deep-blue-hover disabled:opacity-60"
+                >
+                  {reviewSubmitting ? 'Submitting…' : 'Submit review'}
+                </button>
+              </form>
+            ) : (
+              <p className="mt-gutter-lg border-t border-light-outline-variant pt-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                {user ? (
+                  'Only customer accounts can submit reviews.'
+                ) : (
+                  <>
+                    <Link to="/login" className="font-label text-deep-blue underline">
+                      Sign in as a customer
+                    </Link>{' '}
+                    to submit a review.
+                  </>
+                )}
+              </p>
+            )}
+          </section>
+        </div>
+      )}
     </div>
   );
 }

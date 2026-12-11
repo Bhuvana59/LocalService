@@ -12,7 +12,7 @@ LocalFix is a React/Vite client and Express API backed by Supabase PostgreSQL fo
 
 ### 1. Create and seed the Supabase database
 
-In the Supabase Dashboard, open **SQL Editor** and run `database/schema.sql`, followed by `database/seed.sql`. The schema is PostgreSQL-compatible and creates the tables and timestamp triggers used by the API.
+In the Supabase Dashboard, open **SQL Editor** and run `database/schema.sql`, `database/customer_provider_reviews.sql`, and then `database/seed.sql`. The schema and review migration are PostgreSQL-compatible; the review migration can also be run on an existing project.
 
 ### 2. Configure and start the API
 
@@ -105,8 +105,10 @@ Unless noted otherwise, request and response bodies use JSON. Protected endpoint
 | `POST` | `/api/auth/register` | Public | Register a customer or provider |
 | `POST` | `/api/auth/login` | Public | Log in and receive a JWT |
 | `GET` | `/api/categories` | Public | List active service categories |
-| `GET` | `/api/providers?category=&lat=&lng=&radius=&sort=` | Public | Search approved providers; sort is `nearest`, `top_rated`, or `lowest_price` |
+| `GET` | `/api/providers?category=&lat=&lng=&radius=&sort=&verified_only=` | Public | Search providers; approved only by default, optionally include unapproved profiles; sort is `nearest`, `top_rated`, or `lowest_price` |
 | `GET` | `/api/providers/top` | Public | List top-rated approved providers |
+| `GET` | `/api/providers/:id/reviews` | Public | List a provider's recent reviews |
+| `POST` | `/api/providers/:id/reviews` | Customer | Submit one 1–5-star review per provider; optional comment up to 2000 characters |
 | `GET` | `/api/services/catalog` | Public | List active categories and sub-services |
 | `POST` | `/api/contact` | Public | Validate and save a contact message |
 | `GET` | `/api/providers/me` | Provider | Get provider profile and document metadata |
@@ -138,7 +140,7 @@ Unless noted otherwise, request and response bodies use JSON. Protected endpoint
 
 ## Current gaps and operational notes
 
-- Booking creation/listing, customer cancel/reschedule, reviews, customer complaint creation, and payment APIs are not currently registered. The matching workflow is therefore incomplete; the contact form is not a substitute for those endpoints.
+- Booking creation/listing, customer cancel/reschedule, customer complaint creation, and payment APIs are not currently registered. The matching workflow is therefore incomplete; the contact form is not a substitute for those endpoints.
 - Blocking an account prevents future login, but an already-issued JWT remains usable until it expires because authentication middleware does not re-check account status on every request.
 - Contact messages are stored in Supabase PostgreSQL. Email delivery is not configured; it was optional and requires mail transport credentials and dependency setup.
 - Contact submissions have field validation but no rate limiting, CAPTCHA, or abuse controls.

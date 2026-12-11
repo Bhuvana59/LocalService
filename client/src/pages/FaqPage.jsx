@@ -77,7 +77,7 @@ const FAQ_GROUPS = [
       {
         question: 'How do customer ratings and reviews work?',
         answer:
-          'Customers can leave a rating and review after a booking is completed. This helps other customers compare providers.',
+          'Signed-in customers can leave one rating and review per provider, even without a booking. This helps other customers compare providers.',
       },
       {
         question: 'How can I check a provider’s experience?',

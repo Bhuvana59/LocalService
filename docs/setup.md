@@ -1,27 +1,54 @@
 # LocalFix Local Setup Guide
 
-## 1. Database Setup (MySQL)
-Run the schema and seed SQL files in MySQL:
-```sql
-SOURCE database/schema.sql;
-SOURCE database/seed.sql;
-```
+## Requirements
 
-## 2. Backend (`server/`)
-1. Copy `server/.env.example` to `server/.env` and fill in your MySQL credentials and `JWT_SECRET`.
-2. Install dependencies and start the API server:
-```bash
-cd server
+- Node.js 18 or newer
+- npm
+- A Supabase project
+
+## 1. Set up the database
+
+In the Supabase Dashboard, open **SQL Editor** and run `database/schema.sql`, `database/customer_provider_reviews.sql`, and then `database/seed.sql`. The review SQL is idempotent and can also be run on an existing Supabase project.
+
+Customers can open **Reviews & rate** on a provider card, read recent reviews, and submit one 1–5-star review per provider. Only signed-in customer accounts can submit reviews.
+
+## 2. Configure and start the API
+
+Copy `server/.env.example` to `server/.env`, then set `SUPABASE_API_URL`, `SUPABASE_SECRET_KEY`, and a unique `JWT_SECRET`. Keep these values server-side.
+
+```powershell
+Set-Location .\server
 npm install
 npm run dev
 ```
-Health check: `http://localhost:5000/api/health`
 
-## 3. Frontend (`client/`)
-1. Install dependencies and start Vite:
-```bash
-cd client
+The API listens at `http://localhost:5000` by default.
+
+## 3. Create an admin account
+
+There is no default admin account, and public signup cannot create one. With the API environment configured, open another terminal:
+
+```powershell
+Set-Location .\server
+npm run create-admin
+```
+
+Follow the prompts. Password input is hidden. To grant admin access to an existing account, enter its email and confirm the same email when prompted. This changes only the role; the account's password remains unchanged.
+
+If an active admin account exists but its password is unknown, reset it from `server/`:
+
+```powershell
+npm run reset-admin-password
+```
+
+The command only resets the password of an active admin account matching the email entered.
+
+## 4. Configure and start the client
+
+```powershell
+Set-Location .\client
 npm install
 npm run dev
 ```
-App runs at `http://localhost:5173`.
+
+Vite serves the client at `http://localhost:5173` by default. If the API uses a different URL, set `VITE_API_URL` in `client/.env.local`.

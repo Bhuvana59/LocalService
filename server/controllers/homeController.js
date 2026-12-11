@@ -57,9 +57,19 @@ async function getProviders(req, res, next) {
       ? 25
       : Number(req.query.radius);
   const sort = req.query.sort || 'top_rated';
+  const verifiedOnly = req.query.verified_only !== 'false';
   const category =
     typeof req.query.category === 'string' ? req.query.category.trim() : '';
 
+  if (
+    req.query.verified_only !== undefined &&
+    !['true', 'false'].includes(req.query.verified_only)
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'verified_only must be true or false.',
+    });
+  }
   if (hasLatitude !== hasLongitude) {
     return res.status(400).json({
       success: false,
@@ -107,8 +117,10 @@ async function getProviders(req, res, next) {
       .select(
         'id, user_id, skills, service_area, experience_years, service_radius, avg_rating, total_reviews, verification_status, latitude, longitude'
       )
-      .eq('verification_status', 'approved')
       .eq('is_available', 1);
+    if (verifiedOnly) {
+      providerQuery = providerQuery.eq('verification_status', 'approved');
+    }
 
     if (hasLatitude) {
       const bounds = getBoundingBox(latitude, longitude, radiusKm);
