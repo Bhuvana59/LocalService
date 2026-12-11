@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_ORIGIN } from '../services/api';
 
 /**
  * Shared sidebar layout navigation for the Provider Portal.
@@ -98,7 +99,7 @@ export default function ProviderSidebar() {
           <div className="flex items-center gap-gutter-sm">
             {user?.photo_path ? (
               <img
-                src={`${(import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '')}/${user.photo_path}`}
+                src={`${API_ORIGIN}/${user.photo_path.replace(/^\/+/, '')}`}
                 alt=""
                 className="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
               />

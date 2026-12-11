@@ -52,3 +52,12 @@ npm run dev
 ```
 
 Vite serves the client at `http://localhost:5173` by default. If the API uses a different URL, set `VITE_API_URL` in `client/.env.local`.
+
+## Deploy as one Render web service
+
+Leave Render's root directory blank so commands run from the repository root.
+
+- Build command: `npm run build`
+- Start command: `npm start`
+
+Set `SUPABASE_API_URL`, `SUPABASE_SECRET_KEY`, `JWT_SECRET`, and `CLIENT_URL` in the Render environment. In production, the client uses the same service origin for `/api` by default.

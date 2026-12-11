@@ -1,11 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import api from '../services/api';
-
-const API_ORIGIN = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
-).replace(/\/api\/?$/, '');
+import api, { API_ORIGIN } from '../services/api';
 
 const inputClass =
   'w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-card text-body-md text-light-on-surface focus:border-deep-blue focus:ring-2 focus:ring-deep-blue-tint focus:outline-none';

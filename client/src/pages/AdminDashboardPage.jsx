@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import api from '../services/api';
+import api, { API_ORIGIN } from '../services/api';
 
 const STAT_CARDS = [
   { key: 'total_users', label: 'Total users', icon: 'group', tone: 'bg-deep-blue-tint text-deep-blue' },
@@ -327,7 +327,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-gutter-md min-w-0">
                   {provider.photo_path ? (
                     <img
-                      src={`${(import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '')}/${provider.photo_path.replace(/^\/+/, '')}`}
+                      src={`${API_ORIGIN}/${provider.photo_path.replace(/^\/+/, '')}`}
                       alt=""
                       className="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0"
                     />

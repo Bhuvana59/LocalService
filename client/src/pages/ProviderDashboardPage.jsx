@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
-import api from '../services/api';
+import api, { API_ORIGIN } from '../services/api';
 import { useAuth } from '../context/AuthContext';
-
-const API_ORIGIN = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
-).replace(/\/api\/?$/, '');
 
 const JOB_STATUS_BADGE = {
   pending: {
