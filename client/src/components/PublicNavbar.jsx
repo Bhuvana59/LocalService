@@ -26,18 +26,15 @@ export default function PublicNavbar() {
   return (
     <header className="sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant">
       <div className="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-md">
-        {/* Brand Logo */}
         <Link
           to="/"
           className="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded"
         >
-          <span className="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
-            <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-              home_repair_service
-            </span>
+          <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
+            <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
           </span>
           <span className="font-headline text-headline-md text-deep-blue">
-            LocalFix
+            Local<span className="text-orange-500">Fix</span>
           </span>
         </Link>
 

@@ -26,13 +26,14 @@ export default function AdminSidebar() {
       {/* Mobile Top Header */}
       <header className="lg:hidden sticky top-0 z-30 bg-deep-blue text-on-deep-blue px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
         <Link to="/" className="inline-flex items-center gap-gutter-sm">
-          <span className="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              home_repair_service
-            </span>
+          <span className="w-9 h-9 shrink-0 rounded-md bg-white flex items-center justify-center">
+            <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
           </span>
-          <span className="font-headline text-headline-md text-on-deep-blue">
-            LocalFix Admin
+          <span className="flex flex-col">
+            <span className="font-headline text-headline-md text-on-deep-blue leading-none">
+              Local<span className="text-orange-400">Fix</span>
+            </span>
+            <span className="font-label text-label-sm text-deep-blue-tint">Admin Console</span>
           </span>
         </Link>
         <button
@@ -56,19 +57,15 @@ export default function AdminSidebar() {
       >
         <div className="flex flex-col gap-gutter-xl">
           <Link to="/" className="hidden lg:inline-flex items-center gap-gutter-sm">
-            <span className="w-10 h-10 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
-              <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-                home_repair_service
-              </span>
+            <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
+              <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
             </span>
-            <div className="flex flex-col">
+            <span className="flex flex-col">
               <span className="font-headline text-headline-md text-on-deep-blue leading-none">
-                LocalFix
+                Local<span className="text-orange-400">Fix</span>
               </span>
-              <span className="font-label text-label-sm text-deep-blue-tint">
-                Admin Console
-              </span>
-            </div>
+              <span className="font-label text-label-sm text-deep-blue-tint">Admin Console</span>
+            </span>
           </Link>
 
           <nav aria-label="Admin navigation" className="flex flex-col gap-gutter-xs">

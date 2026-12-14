@@ -28,12 +28,12 @@ export default function ProviderSidebar() {
       {/* Mobile Top Header */}
       <header className="lg:hidden sticky top-0 z-30 bg-light-surface-card border-b border-light-outline-variant px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
         <Link to="/" className="inline-flex items-center gap-gutter-sm">
-          <span className="w-9 h-9 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              home_repair_service
-            </span>
+          <span className="w-9 h-9 shrink-0 rounded-md bg-white flex items-center justify-center">
+            <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
           </span>
-          <span className="font-headline text-headline-md text-deep-blue">LocalFix</span>
+          <span className="font-headline text-headline-md text-deep-blue">
+            Local<span className="text-orange-500">Fix</span>
+          </span>
         </Link>
         <button
           type="button"
@@ -56,19 +56,17 @@ export default function ProviderSidebar() {
       >
         <div className="flex flex-col gap-gutter-xl">
           <Link to="/" className="hidden lg:inline-flex items-center gap-gutter-sm">
-            <span className="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center">
-              <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-                home_repair_service
-              </span>
+            <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
+              <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
             </span>
-            <div className="flex flex-col">
+            <span className="flex flex-col">
               <span className="font-headline text-headline-md text-deep-blue leading-none">
-                LocalFix
+                Local<span className="text-orange-500">Fix</span>
               </span>
               <span className="font-label text-label-sm text-light-on-surface-variant">
                 Provider Portal
               </span>
-            </div>
+            </span>
           </Link>
 
           <nav aria-label="Provider navigation" className="flex flex-col gap-gutter-xs">

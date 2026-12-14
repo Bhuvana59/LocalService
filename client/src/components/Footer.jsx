@@ -39,13 +39,11 @@ export default function Footer() {
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm">
           <div className="inline-flex items-center gap-gutter-sm">
-            <span className="w-9 h-9 rounded-md bg-light-surface-card text-deep-blue flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                home_repair_service
-              </span>
+            <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
+              <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
             </span>
             <span className="font-headline text-headline-md text-on-deep-blue">
-              LocalFix
+              Local<span className="text-orange-400">Fix</span>
             </span>
           </div>
           <p className="font-body text-body-md text-deep-blue-tint">

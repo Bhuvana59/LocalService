@@ -161,18 +161,15 @@ export default function LoginRegisterPage() {
       {/* Left Panel: Brand, Service Illustration & Tagline */}
       <aside className="lg:col-span-5 bg-deep-blue-tint px-gutter-lg py-gutter-xl lg:px-gutter-xl lg:py-section flex flex-col justify-between gap-gutter-xl">
         <div className="flex flex-col gap-gutter-xl max-w-md mx-auto w-full">
-          {/* Brand Mark */}
           <Link
             to="/"
             className="inline-flex items-center gap-gutter-sm self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded"
           >
-            <span className="w-10 h-10 rounded-md bg-deep-blue text-on-deep-blue flex items-center justify-center shadow-sm">
-              <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-                home_repair_service
-              </span>
+            <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
+              <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
             </span>
             <span className="font-headline text-headline-md text-deep-blue">
-              LocalFix
+              Local<span className="text-orange-500">Fix</span>
             </span>
           </Link>
 
