@@ -515,7 +515,7 @@ async function createBookingReview(req, res, next) {
     );
     return res.status(201).json({
       success: true,
-      message: 'Thanks for rating your completed booking.',
+      message: 'Thanks for reviewing your completed booking.',
       ...result,
     });
   } catch (err) {

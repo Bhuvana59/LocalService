@@ -43,6 +43,17 @@ function formatBookingDate(value) {
       });
 }
 
+function formatReviewDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? ''
+    : date.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+}
+
 function getBookingStatusLabel(status) {
   const labels = {
     pending: 'Pending',
@@ -143,6 +154,11 @@ export default function ServicesPage() {
     : initialLocation;
   const [categories, setCategories] = useState([]);
   const [providers, setProviders] = useState([]);
+  const [reviewsProvider, setReviewsProvider] = useState(null);
+  const [providerReviews, setProviderReviews] = useState([]);
+  const [providerReviewsLoading, setProviderReviewsLoading] = useState(false);
+  const [providerReviewsError, setProviderReviewsError] = useState('');
+  const [providerReviewsReloadKey, setProviderReviewsReloadKey] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl);
   const requestedProviderId = searchParams.get('providerId');
   const [searchText, setSearchText] = useState('');
@@ -178,7 +194,7 @@ export default function ServicesPage() {
   const [bookingActionForm, setBookingActionForm] = useState({
     date: getLocalDateValue(),
     start_time: '',
-    rating: 5,
+    rating: '',
     comment: '',
     subject: '',
     description: '',
@@ -295,6 +311,37 @@ export default function ServicesPage() {
       ignore = true;
     };
   }, [selectedCategory, coordinates, manualArea, radius, sort, verifiedOnly, reloadKey]);
+
+  useEffect(() => {
+    if (!reviewsProvider) return undefined;
+
+    let ignore = false;
+    async function loadProviderReviews() {
+      setProviderReviewsLoading(true);
+      setProviderReviewsError('');
+      try {
+        const response = await api.get(`/providers/${reviewsProvider.id}/reviews`);
+        if (!Array.isArray(response.data?.reviews)) {
+          throw new Error('The server returned an invalid reviews list.');
+        }
+        if (!ignore) setProviderReviews(response.data.reviews);
+      } catch (error) {
+        if (!ignore) {
+          setProviderReviews([]);
+          setProviderReviewsError(
+            getRequestErrorMessage(error, 'Unable to load provider reviews.')
+          );
+        }
+      } finally {
+        if (!ignore) setProviderReviewsLoading(false);
+      }
+    }
+
+    loadProviderReviews();
+    return () => {
+      ignore = true;
+    };
+  }, [reviewsProvider?.id, providerReviewsReloadKey]);
 
   useEffect(() => {
     if (
@@ -678,7 +725,7 @@ export default function ServicesPage() {
     setBookingActionForm({
       date: booking.scheduled_date || getLocalDateValue(),
       start_time: '',
-      rating: 5,
+      rating: '',
       comment: '',
       subject: '',
       description: '',
@@ -774,6 +821,19 @@ export default function ServicesPage() {
             : item
         )
       );
+      if (response.data?.provider) {
+        setProviders((current) =>
+          current.map((provider) =>
+            provider.id === booking.provider_id
+              ? {
+                  ...provider,
+                  avg_rating: response.data.provider.avg_rating,
+                  total_reviews: response.data.provider.total_reviews,
+                }
+              : provider
+          )
+        );
+      }
       setBookingActionMessage({
         bookingId: booking.id,
         type: 'success',
@@ -829,14 +889,7 @@ export default function ServicesPage() {
   const activeCategory = categories.find(
     (category) => category.slug === selectedCategory || category.name === selectedCategory
   );
-  const maxListedPrice = providers.reduce((maximum, provider) => {
-    const price = Number(provider.starting_price);
-    return Number.isFinite(price) ? Math.max(maximum, price) : maximum;
-  }, 0);
-  const maximumPriceLimit = Math.max(
-    1000,
-    Math.ceil(maxListedPrice / 1000) * 1000
-  );
+  const maximumPriceLimit = 10000;
   const activeBookingCount = myBookings.filter((booking) =>
     ['pending', 'accepted', 'in_progress'].includes(booking.status)
   ).length;
@@ -1192,9 +1245,15 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-sm text-light-on-surface">Distance</span>
+            <div className="flex flex-col gap-gutter-xs">
+              <label
+                htmlFor="provider-distance-radius"
+                className="font-label text-label-sm text-light-on-surface"
+              >
+                Distance
+              </label>
               <select
+                id="provider-distance-radius"
                 value={radius}
                 onChange={(event) => setRadius(Number(event.target.value))}
                 disabled={!coordinates}
@@ -1206,15 +1265,32 @@ export default function ServicesPage() {
                 <option value="10">Within 10 km</option>
                 <option value="5">Within 5 km</option>
               </select>
-              <span
-                id="distance-help"
-                className="font-body text-body-xs text-light-on-surface-variant"
-              >
-                {coordinates
-                  ? `Within ${radius} km of selected area.`
-                  : 'Set an area to enable distance filtering.'}
-              </span>
-            </label>
+              {coordinates ? (
+                <span
+                  id="distance-help"
+                  className="font-body text-body-xs text-light-on-surface-variant"
+                >
+                  Within {radius} km of selected area.
+                </span>
+              ) : (
+                <div
+                  id="distance-help"
+                  className="flex flex-wrap items-center justify-between gap-gutter-xs"
+                >
+                  <span className="font-body text-body-xs text-light-on-surface-variant">
+                    Choose an area or address to enable distance filtering.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLocationSearchOpen(true)}
+                    aria-controls="location-search-panel"
+                    className="min-h-[32px] rounded px-gutter-xs font-label text-label-sm text-deep-blue hover:bg-deep-blue-tint"
+                  >
+                    Set area
+                  </button>
+                </div>
+              )}
+            </div>
 
             <div className="border-t border-light-outline-variant pt-gutter-sm">
               <label htmlFor="verified-only" className="flex min-h-[36px] items-center justify-between gap-gutter-sm">
@@ -1283,6 +1359,11 @@ export default function ServicesPage() {
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   Try clearing or loosening one or more filters.
                 </p>
+                {coordinates && (
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Distance results require providers to save their base coordinates. Clear the location to browse providers without distance filtering.
+                  </p>
+                )}
                 <p className="font-body text-body-md text-light-on-surface-variant">
                   Providers must be available and offer an active service to appear.
                 </p>
@@ -1361,13 +1442,22 @@ export default function ServicesPage() {
                           <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                             {Number(provider.total_reviews) > 0 &&
                             provider.avg_rating != null ? (
-                              <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums">
+                              <button
+                                type="button"
+                                onClick={() => setReviewsProvider(provider)}
+                                aria-haspopup="dialog"
+                                aria-label={`View customer reviews for ${provider.full_name}`}
+                                className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface tabular-nums hover:text-deep-blue hover:underline"
+                              >
                                 <span className="material-symbols-outlined text-[18px] text-accent-orange" aria-hidden="true">
                                   star
                                 </span>
                                 {Number(provider.avg_rating).toFixed(1)}
                                 {` (${Number(provider.total_reviews)} ${Number(provider.total_reviews) === 1 ? 'review' : 'reviews'})`}
-                              </span>
+                                <span className="font-label text-label-sm text-deep-blue">
+                                  View reviews
+                                </span>
+                              </button>
                             ) : (
                               <span className="font-label text-label-sm text-light-on-surface-variant">
                                 No reviews yet
@@ -1581,10 +1671,16 @@ export default function ServicesPage() {
 
                       {booking.review && (
                         <p className="font-label text-label-md text-accent-orange">
-                          Your rating: {booking.review.rating} / 5
+                          Your review: {booking.review.rating} / 5
                           {booking.review.comment ? ` · ${booking.review.comment}` : ''}
                         </p>
                       )}
+                      {['accepted', 'in_progress'].includes(booking.status) &&
+                        !booking.review && (
+                          <p className="font-body text-body-sm text-light-on-surface-variant">
+                            You can leave a review after the service is completed.
+                          </p>
+                        )}
                       {booking.complaint && (
                         <p className="font-body text-body-sm text-light-on-surface-variant">
                           Complaint: {booking.complaint.subject} · {booking.complaint.status}
@@ -1674,7 +1770,7 @@ export default function ServicesPage() {
                               className="flex flex-col gap-gutter-sm"
                             >
                               <h3 className="font-label text-label-md text-light-on-surface">
-                                Rate {booking.provider_name}
+                                Review {booking.provider_name}
                               </h3>
                               <label className="flex flex-col gap-gutter-xs">
                                 <span className="font-label text-label-sm text-light-on-surface">
@@ -1685,11 +1781,17 @@ export default function ServicesPage() {
                                   onChange={(event) =>
                                     setBookingActionForm((current) => ({
                                       ...current,
-                                      rating: Number(event.target.value),
+                                      rating: event.target.value
+                                        ? Number(event.target.value)
+                                        : '',
                                     }))
                                   }
                                   className={inputClass}
+                                  required
                                 >
+                                  <option value="" disabled>
+                                    Choose a rating
+                                  </option>
                                   <option value={5}>5 - Excellent</option>
                                   <option value={4}>4 - Good</option>
                                   <option value={3}>3 - Average</option>
@@ -1699,7 +1801,7 @@ export default function ServicesPage() {
                               </label>
                               <label className="flex flex-col gap-gutter-xs">
                                 <span className="font-label text-label-sm text-light-on-surface">
-                                  Comment (optional)
+                                  Your review (optional)
                                 </span>
                                 <textarea
                                   rows={3}
@@ -1719,7 +1821,7 @@ export default function ServicesPage() {
                                 disabled={bookingActionSubmitting}
                                 className="min-h-[40px] self-start rounded bg-accent-orange px-gutter-md font-label text-label-sm text-on-accent-orange disabled:opacity-60"
                               >
-                                {bookingActionSubmitting ? 'Submitting…' : 'Submit rating'}
+                                {bookingActionSubmitting ? 'Submitting…' : 'Submit review'}
                               </button>
                             </form>
                           )}
@@ -1823,7 +1925,7 @@ export default function ServicesPage() {
                               disabled={bookingActionSubmitting}
                               className="min-h-[40px] rounded bg-accent-orange px-gutter-md font-label text-label-sm text-on-accent-orange disabled:opacity-60"
                             >
-                              ☆ Rate provider
+                              ☆ Leave a review
                             </button>
                           )}
                           {!booking.complaint && (
@@ -2122,6 +2224,111 @@ export default function ServicesPage() {
               </form>
             )}
           </aside>
+        </div>
+      )}
+      {reviewsProvider && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-light-on-surface/40 p-gutter-md"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setReviewsProvider(null);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="provider-reviews-title"
+            className="flex max-h-[85vh] w-full max-w-xl flex-col rounded-md border border-light-outline-variant bg-light-surface-card shadow-xl"
+          >
+            <header className="flex items-start justify-between gap-gutter-md border-b border-light-outline-variant p-gutter-lg">
+              <div>
+                <h2
+                  id="provider-reviews-title"
+                  className="font-headline text-headline-md text-deep-blue"
+                >
+                  Customer reviews
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {reviewsProvider.full_name}
+                  {reviewsProvider.avg_rating != null
+                    ? ` · ${Number(reviewsProvider.avg_rating).toFixed(1)} / 5`
+                    : ''}
+                  {` · ${Number(reviewsProvider.total_reviews)} ${
+                    Number(reviewsProvider.total_reviews) === 1 ? 'review' : 'reviews'
+                  }`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewsProvider(null)}
+                aria-label="Close customer reviews"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-subtle"
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  close
+                </span>
+              </button>
+            </header>
+            <div className="overflow-y-auto p-gutter-lg">
+              {providerReviewsLoading ? (
+                <p role="status" className="py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+                  Loading reviews…
+                </p>
+              ) : providerReviewsError ? (
+                <div
+                  role="alert"
+                  className="flex flex-col items-start gap-gutter-sm rounded border border-error/30 bg-status-cancelled p-gutter-md text-on-status-cancelled"
+                >
+                  <p>{providerReviewsError}</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setProviderReviewsReloadKey((current) => current + 1)
+                    }
+                    className="min-h-[40px] rounded border border-error/40 px-gutter-md font-label text-label-sm"
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : providerReviews.length === 0 ? (
+                <p className="py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+                  No customer reviews yet.
+                </p>
+              ) : (
+                <section aria-label="Customer reviews" className="flex flex-col gap-gutter-sm">
+                  {providerReviews.map((review) => (
+                    <article
+                      key={review.id}
+                      className="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
+                        <p className="font-label text-label-md text-light-on-surface">
+                          {review.customer_name}
+                        </p>
+                        <time
+                          dateTime={review.created_at}
+                          className="font-body text-body-sm text-light-on-surface-variant"
+                        >
+                          {formatReviewDate(review.created_at)}
+                        </time>
+                      </div>
+                      <p className="mt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-md text-accent-orange">
+                        <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                          star
+                        </span>
+                        {review.rating} / 5
+                      </p>
+                      <p className="mt-gutter-xs whitespace-pre-wrap font-body text-body-md text-light-on-surface-variant">
+                        {review.comment || 'No written comment.'}
+                      </p>
+                    </article>
+                  ))}
+                </section>
+              )}
+              <p className="mt-gutter-md font-body text-body-sm text-light-on-surface-variant">
+                Customers can leave a review from My Bookings after a service is completed.
+              </p>
+            </div>
+          </section>
         </div>
       )}
     </div>

@@ -1,6 +1,24 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
 
+const REQUEST_STATUS_BADGE = {
+  pending: {
+    label: 'Pending',
+    className: 'bg-status-pending text-on-status-pending',
+    dot: 'bg-status-pending-dot',
+  },
+  accepted: {
+    label: 'Confirmed',
+    className: 'bg-status-confirmed text-on-status-confirmed',
+    dot: 'bg-status-confirmed-dot',
+  },
+  in_progress: {
+    label: 'In progress',
+    className: 'bg-status-in-progress text-on-status-in-progress',
+    dot: 'bg-status-in-progress-dot',
+  },
+};
+
 function formatCurrency(value) {
   if (value == null || !Number.isFinite(Number(value))) {
     return 'Amount unavailable';
@@ -76,7 +94,11 @@ export default function ProviderRequestsPage() {
         throw new Error(response.data?.message || 'The job request was not updated.');
       }
       setRequests((current) =>
-        current.filter((item) => item.id !== request.id)
+        status === 'rejected' || status === 'completed'
+          ? current.filter((item) => item.id !== request.id)
+          : current.map((item) =>
+              item.id === request.id ? { ...item, status } : item
+            )
       );
       setActionFeedback({
         type: 'success',
@@ -103,7 +125,7 @@ export default function ProviderRequestsPage() {
             Job Requests
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Review and respond to customer bookings assigned to your services.
+            Accept requests, track active work, and mark finished jobs complete.
           </p>
         </div>
         <button
@@ -154,14 +176,14 @@ export default function ProviderRequestsPage() {
             inbox
           </span>
           <h2 className="mt-gutter-sm font-headline text-headline-md text-deep-blue">
-            No pending job requests
+            No active customer jobs
           </h2>
           <p className="mt-gutter-xs font-body text-body-md text-light-on-surface-variant">
-            New customer bookings assigned to your services will appear here.
+            New bookings assigned to your services will appear here.
           </p>
         </section>
       ) : (
-        <section aria-label="Pending job requests" className="flex flex-col gap-gutter-md">
+        <section aria-label="Active customer jobs" className="flex flex-col gap-gutter-md">
           {requests.map((request) => (
             <article
               key={request.id}
@@ -176,9 +198,19 @@ export default function ProviderRequestsPage() {
                     {request.service_name || 'Service unavailable'}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-gutter-xs self-start rounded-full bg-status-pending px-gutter-md py-gutter-xs text-on-status-pending font-label text-label-sm">
-                  <span className="w-2 h-2 rounded-full bg-status-pending-dot" aria-hidden="true" />
-                  Pending
+                <span
+                  className={`inline-flex items-center gap-gutter-xs self-start rounded-full px-gutter-md py-gutter-xs font-label text-label-sm ${
+                    REQUEST_STATUS_BADGE[request.status]?.className ||
+                    'bg-light-surface-subtle text-light-on-surface-variant'
+                  }`}
+                >
+                  {REQUEST_STATUS_BADGE[request.status]?.dot && (
+                    <span
+                      className={`w-2 h-2 rounded-full ${REQUEST_STATUS_BADGE[request.status].dot}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {REQUEST_STATUS_BADGE[request.status]?.label || request.status}
                 </span>
               </div>
 
@@ -230,24 +262,50 @@ export default function ProviderRequestsPage() {
                 )}
               </dl>
 
-              <div className="flex flex-wrap justify-end gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
-                <button
-                  type="button"
-                  onClick={() => updateRequest(request, 'rejected')}
-                  disabled={updatingId === request.id}
-                  className="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle disabled:opacity-60 font-label text-label-md"
-                >
-                  {updatingId === request.id ? 'Updating…' : 'Reject'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => updateRequest(request, 'accepted')}
-                  disabled={updatingId === request.id}
-                  className="min-h-[44px] px-gutter-lg rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container disabled:opacity-60 font-label text-label-md"
-                >
-                  {updatingId === request.id ? 'Updating…' : 'Accept'}
-                </button>
-              </div>
+              {request.status === 'pending' && (
+                <div className="flex flex-wrap justify-end gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => updateRequest(request, 'rejected')}
+                    disabled={updatingId === request.id}
+                    className="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-subtle disabled:opacity-60 font-label text-label-md"
+                  >
+                    {updatingId === request.id ? 'Updating…' : 'Reject'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateRequest(request, 'accepted')}
+                    disabled={updatingId === request.id}
+                    className="min-h-[44px] px-gutter-lg rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container disabled:opacity-60 font-label text-label-md"
+                  >
+                    {updatingId === request.id ? 'Updating…' : 'Accept'}
+                  </button>
+                </div>
+              )}
+              {request.status === 'accepted' && (
+                <div className="flex justify-end border-t border-light-outline-variant pt-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => updateRequest(request, 'in_progress')}
+                    disabled={updatingId === request.id}
+                    className="min-h-[44px] px-gutter-lg rounded bg-deep-blue text-on-deep-blue hover:bg-light-on-primary-container disabled:opacity-60 font-label text-label-md"
+                  >
+                    {updatingId === request.id ? 'Updating…' : 'Start service'}
+                  </button>
+                </div>
+              )}
+              {request.status === 'in_progress' && (
+                <div className="flex justify-end border-t border-light-outline-variant pt-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => updateRequest(request, 'completed')}
+                    disabled={updatingId === request.id}
+                    className="min-h-[44px] px-gutter-lg rounded bg-status-completed text-on-status-completed hover:opacity-90 disabled:opacity-60 font-label text-label-md"
+                  >
+                    {updatingId === request.id ? 'Updating…' : 'Mark completed'}
+                  </button>
+                </div>
+              )}
             </article>
           ))}
         </section>

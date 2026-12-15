@@ -284,7 +284,7 @@ async function getMyRequests(req, res, next) {
           'id, customer_id, service_id, address_id, scheduled_date, scheduled_slot, status, total_amount, notes, created_at'
         )
         .eq('provider_id', provider.id)
-        .eq('status', 'pending')
+        .in('status', ['pending', 'accepted', 'in_progress'])
         .order('created_at', { ascending: false })
         .order('id', { ascending: false })
     );
@@ -353,6 +353,12 @@ async function updateMyRequest(req, res, next) {
   const bookingId = Number(req.params.id);
   const status =
     typeof req.body?.status === 'string' ? req.body.status.trim().toLowerCase() : '';
+  const expectedCurrentStatus = {
+    accepted: 'pending',
+    rejected: 'pending',
+    in_progress: 'accepted',
+    completed: 'in_progress',
+  }[status];
 
   if (!Number.isInteger(bookingId) || bookingId <= 0) {
     return res.status(400).json({
@@ -360,10 +366,10 @@ async function updateMyRequest(req, res, next) {
       message: 'Invalid booking ID.',
     });
   }
-  if (!['accepted', 'rejected'].includes(status)) {
+  if (typeof expectedCurrentStatus !== 'string') {
     return res.status(400).json({
       success: false,
-      message: 'Status must be accepted or rejected.',
+      message: 'Choose a valid next booking status.',
     });
   }
 
@@ -382,7 +388,7 @@ async function updateMyRequest(req, res, next) {
         .update({ status })
         .eq('id', bookingId)
         .eq('provider_id', provider.id)
-        .eq('status', 'pending')
+        .eq('status', expectedCurrentStatus)
         .select('id, status')
         .maybeSingle()
     );
@@ -404,13 +410,20 @@ async function updateMyRequest(req, res, next) {
       }
       return res.status(409).json({
         success: false,
-        message: 'This job request has already been updated.',
+        message: 'This booking has already changed. Refresh the job list and try again.',
       });
     }
 
     return res.json({
       success: true,
-      message: status === 'accepted' ? 'Job request accepted.' : 'Job request rejected.',
+      message:
+        status === 'accepted'
+          ? 'Job request accepted.'
+          : status === 'rejected'
+            ? 'Job request rejected.'
+            : status === 'in_progress'
+              ? 'Service marked as in progress.'
+              : 'Booking marked as completed.',
       request: updatedBooking,
     });
   } catch (err) {

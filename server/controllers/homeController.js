@@ -161,7 +161,7 @@ async function getProviders(req, res, next) {
       !hasLatitude && areaTerms.length > 0
         ? []
         : await execute(providerQuery);
-    if (areaTerms.length > 0) {
+    if (areaTerms.length > 0 && !hasLatitude) {
       const areaProviderLists = await Promise.all(
         areaTerms.map((term) => {
           const escapedArea = term.replace(/[\\%_]/g, '\\$&');
@@ -279,11 +279,7 @@ async function getProviders(req, res, next) {
       const distance = providerLocation
         ? distanceKm(latitude, longitude, Number(provider.latitude), Number(provider.longitude))
         : null;
-      if (
-        hasLatitude &&
-        ((distance === null && !matchesServiceArea) ||
-          (distance !== null && distance > radiusKm))
-      ) {
+      if (hasLatitude && (!providerLocation || distance > radiusKm)) {
         return [];
       }
       const user = activeUsers.get(provider.user_id);
