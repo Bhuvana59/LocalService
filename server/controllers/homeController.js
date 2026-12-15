@@ -47,6 +47,10 @@ function distanceKm(latitude, longitude, providerLatitude, providerLongitude) {
   return EARTH_RADIUS_KM * 2 * Math.asin(Math.sqrt(Math.min(1, haversine)));
 }
 
+function normalizeLocationText(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 async function getProviders(req, res, next) {
   const latitude = parseCoordinate(req.query.lat);
   const longitude = parseCoordinate(req.query.lng);
@@ -60,6 +64,11 @@ async function getProviders(req, res, next) {
   const verifiedOnly = req.query.verified_only !== 'false';
   const category =
     typeof req.query.category === 'string' ? req.query.category.trim() : '';
+  const area = typeof req.query.area === 'string' ? req.query.area.trim() : '';
+  const areaTerms = area
+    .split(/[,;]+/)
+    .map((term) => term.trim())
+    .filter((term) => term.length >= 2);
 
   if (
     req.query.verified_only !== undefined &&
@@ -110,18 +119,28 @@ async function getProviders(req, res, next) {
       message: 'Category must be 120 characters or fewer.',
     });
   }
+  if (area.length > 120) {
+    return res.status(400).json({
+      success: false,
+      message: 'Area must be 120 characters or fewer.',
+    });
+  }
 
   try {
-    let providerQuery = supabase
-      .from('providers')
-      .select(
-        'id, user_id, skills, service_area, experience_years, service_radius, avg_rating, total_reviews, verification_status, latitude, longitude'
-      )
-      .eq('is_available', 1);
-    if (verifiedOnly) {
-      providerQuery = providerQuery.eq('verification_status', 'approved');
-    }
+    const buildProviderQuery = () => {
+      let query = supabase
+        .from('providers')
+        .select(
+          'id, user_id, skills, service_area, experience_years, service_radius, avg_rating, total_reviews, verification_status, latitude, longitude'
+        )
+        .eq('is_available', 1);
+      if (verifiedOnly) {
+        query = query.eq('verification_status', 'approved');
+      }
+      return query;
+    };
 
+    let providerQuery = buildProviderQuery();
     if (hasLatitude) {
       const bounds = getBoundingBox(latitude, longitude, radiusKm);
       providerQuery = providerQuery
@@ -138,7 +157,25 @@ async function getProviders(req, res, next) {
       }
     }
 
-    const providers = await execute(providerQuery);
+    let providers =
+      !hasLatitude && areaTerms.length > 0
+        ? []
+        : await execute(providerQuery);
+    if (areaTerms.length > 0) {
+      const areaProviderLists = await Promise.all(
+        areaTerms.map((term) => {
+          const escapedArea = term.replace(/[\\%_]/g, '\\$&');
+          return execute(
+            buildProviderQuery().ilike('service_area', `%${escapedArea}%`)
+          );
+        })
+      );
+      const areaProviders = areaProviderLists.flat();
+      const providersById = new Map(
+        [...providers, ...areaProviders].map((provider) => [provider.id, provider])
+      );
+      providers = [...providersById.values()];
+    }
     if (providers.length === 0) {
       return res.json({ success: true, providers: [] });
     }
@@ -161,7 +198,7 @@ async function getProviders(req, res, next) {
     const providerServices = await execute(
       supabase
         .from('provider_services')
-        .select('provider_id, service_id, custom_price')
+        .select('provider_id, service_id, custom_price, price_type')
         .eq('is_active', 1)
         .in('provider_id', providerIds)
     );
@@ -170,7 +207,7 @@ async function getProviders(req, res, next) {
       ? await execute(
           supabase
             .from('services')
-            .select('id, category_id')
+            .select('id, category_id, name, duration_mins')
             .eq('is_active', 1)
             .in('id', serviceIds)
         )
@@ -188,6 +225,9 @@ async function getProviders(req, res, next) {
     const serviceById = new Map(services.map((service) => [service.id, service]));
     const categoryById = new Map(categories.map((item) => [item.id, item]));
     const offeringsByProvider = new Map();
+    const normalizedAreaTerms = areaTerms
+      .map(normalizeLocationText)
+      .filter(Boolean);
 
     for (const offering of providerServices) {
       const service = serviceById.get(offering.service_id);
@@ -203,15 +243,33 @@ async function getProviders(req, res, next) {
       const offers = offeringsByProvider.get(offering.provider_id) || {
         categoryNames: new Set(),
         prices: [],
+        services: [],
       };
       offers.categoryNames.add(serviceCategory.name);
       offers.prices.push(Number(offering.custom_price));
+      offers.services.push({
+        id: service.id,
+        name: service.name,
+        category: serviceCategory.name,
+        custom_price: Number(offering.custom_price),
+        price_type: offering.price_type,
+        duration_mins: Number(service.duration_mins),
+      });
       offeringsByProvider.set(offering.provider_id, offers);
     }
 
     const results = activeProviders.flatMap((provider) => {
       const offers = offeringsByProvider.get(provider.id);
       if (!offers) return [];
+      const normalizedServiceArea = normalizeLocationText(
+        String(provider.service_area || '')
+      );
+      const matchesServiceArea = normalizedAreaTerms.some((term) =>
+        normalizedServiceArea.includes(term)
+      );
+      if (areaTerms.length > 0 && !hasLatitude && !matchesServiceArea) {
+        return [];
+      }
       const providerLocation =
         hasLatitude &&
         provider.latitude !== null &&
@@ -221,7 +279,13 @@ async function getProviders(req, res, next) {
       const distance = providerLocation
         ? distanceKm(latitude, longitude, Number(provider.latitude), Number(provider.longitude))
         : null;
-      if (hasLatitude && (distance === null || distance > radiusKm)) return [];
+      if (
+        hasLatitude &&
+        ((distance === null && !matchesServiceArea) ||
+          (distance !== null && distance > radiusKm))
+      ) {
+        return [];
+      }
       const user = activeUsers.get(provider.user_id);
       return [{
         id: provider.id,
@@ -238,6 +302,7 @@ async function getProviders(req, res, next) {
         latitude: provider.latitude,
         longitude: provider.longitude,
         categories: [...offers.categoryNames].sort().join(', '),
+        services: offers.services.sort((a, b) => a.name.localeCompare(b.name)),
         starting_price: Math.min(...offers.prices),
         distance_km: distance,
       }];

@@ -30,12 +30,12 @@ const FAQ_GROUPS = [
       {
         question: 'What payment methods does LocalFix accept?',
         answer:
-          'You can choose cash or online payment when booking. Online payments are currently handled in test mode.',
+          'LocalFix does not collect payments in the app. Agree on the payment method and timing directly with your provider.',
       },
       {
-        question: 'When am I charged for an online booking?',
+        question: 'How do I ask about a payment or refund?',
         answer:
-          'Online payments are recorded in test mode, so no real payment is charged. You can review the payment status from My Bookings.',
+          'Contact your provider about payment arrangements. For a service concern, raise a complaint from My Bookings so LocalFix support can review it.',
       },
       {
         question: 'Are replacement parts included in the service price?',
@@ -56,7 +56,7 @@ const FAQ_GROUPS = [
       {
         question: 'How long do refunds take to appear?',
         answer:
-          'Refund processing times depend on the payment method. Online payments in the current test mode are recorded as status updates and do not move real funds.',
+          'Refund arrangements are handled directly with the provider. Contact LocalFix support through a booking complaint if you need help resolving an issue.',
       },
       {
         question: 'What if I am not satisfied with the completed job?',
@@ -77,7 +77,7 @@ const FAQ_GROUPS = [
       {
         question: 'How do customer ratings and reviews work?',
         answer:
-          'Signed-in customers can leave one rating and review per provider, even without a booking. This helps other customers compare providers.',
+          'After a booking is completed, signed-in customers can leave one rating and review for that booking. This helps other customers compare providers.',
       },
       {
         question: 'How can I check a provider’s experience?',

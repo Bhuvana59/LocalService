@@ -105,7 +105,8 @@ Unless noted otherwise, request and response bodies use JSON. Protected endpoint
 | `POST` | `/api/auth/register` | Public | Register a customer or provider |
 | `POST` | `/api/auth/login` | Public | Log in and receive a JWT |
 | `GET` | `/api/categories` | Public | List active service categories |
-| `GET` | `/api/providers?category=&lat=&lng=&radius=&sort=&verified_only=` | Public | Search providers; approved only by default, optionally include unapproved profiles; sort is `nearest`, `top_rated`, or `lowest_price` |
+| `GET` | `/api/geocode?q=` | Public | Resolve an area or address to coordinates using OpenStreetMap Nominatim |
+| `GET` | `/api/providers?category=&lat=&lng=&radius=&area=&sort=&verified_only=` | Public | Search providers by distance or declared service area; approved only by default, optionally include unapproved profiles; sort is `nearest`, `top_rated`, or `lowest_price` |
 | `GET` | `/api/providers/top` | Public | List top-rated approved providers |
 | `GET` | `/api/providers/:id/reviews` | Public | List a provider's recent reviews |
 | `POST` | `/api/providers/:id/reviews` | Customer | Submit one 1–5-star review per provider; optional comment up to 2000 characters |
@@ -130,6 +131,8 @@ Unless noted otherwise, request and response bodies use JSON. Protected endpoint
 | `GET` | `/api/admin/providers/:id/documents/:documentId/file` | Admin | Fetch a provider document through the guarded route |
 | `GET` | `/api/admin/complaints` | Admin | List complaints with booking/payment details |
 | `PATCH` | `/api/admin/complaints/:id` | Admin | Resolve/reject/refund complaint; body includes `status` and `resolution` |
+
+Area and address searches are sent to the public OpenStreetMap Nominatim service to resolve coordinates. The client displays this disclosure and OpenStreetMap attribution.
 
 ## Review summary
 

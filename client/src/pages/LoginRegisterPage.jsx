@@ -157,61 +157,25 @@ export default function LoginRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 items-stretch bg-light-surface">
-      {/* Left Panel: Brand, Service Illustration & Tagline */}
-      <aside className="lg:col-span-5 bg-deep-blue-tint px-gutter-lg py-gutter-xl lg:px-gutter-xl lg:py-section flex flex-col justify-between gap-gutter-xl">
-        <div className="flex flex-col gap-gutter-xl max-w-md mx-auto w-full">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-gutter-sm self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded"
-          >
-            <span className="w-10 h-10 shrink-0 rounded-md bg-white flex items-center justify-center">
-              <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
-            </span>
-            <span className="font-headline text-headline-md text-deep-blue">
-              Local<span className="text-orange-500">Fix</span>
-            </span>
-          </Link>
+    <main className="min-h-screen w-full bg-light-surface-subtle px-gutter-md py-gutter-xl flex flex-col items-center">
+      <div
+        className={`my-auto w-full ${
+          activeTab === 'register' ? 'max-w-2xl' : 'max-w-md'
+        }`}
+      >
+        <Link
+          to="/"
+          className="mb-gutter-lg flex items-center justify-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue"
+        >
+          <span className="w-9 h-9 shrink-0 rounded-md bg-white flex items-center justify-center">
+            <img src="/images/localfix-mark.png" alt="" className="w-full h-full object-contain" />
+          </span>
+          <span className="font-headline text-headline-md text-deep-blue">
+            Local<span className="text-orange-500">Fix</span>
+          </span>
+        </Link>
 
-          {/* Service Illustration */}
-          <div className="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-card shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)]">
-            <img
-              src="/images/auth-illustration.png"
-              alt="LocalFix vetted service pros illustration"
-              className="w-full h-56 sm:h-64 object-cover"
-            />
-          </div>
-
-          <div className="flex flex-col gap-gutter-sm">
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-deep-blue">
-              Trusted local help, one click away
-            </h1>
-            <p className="font-body text-body-lg text-light-on-surface-variant">
-              Book vetted plumbers, electricians, carpenters, and cleaners near you with upfront pricing and live status updates.
-            </p>
-          </div>
-        </div>
-
-        {/* Trust Strip */}
-        <div className="max-w-md mx-auto w-full pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center gap-gutter-lg">
-          <div className="flex items-center gap-gutter-xs text-on-deep-blue-tint">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              verified_user
-            </span>
-            <span className="font-label text-label-md">Background-checked pros</span>
-          </div>
-          <div className="flex items-center gap-gutter-xs text-on-deep-blue-tint">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              schedule
-            </span>
-            <span className="font-label text-label-md">Same-day availability</span>
-          </div>
-        </div>
-      </aside>
-
-      {/* Right Panel: Auth Card */}
-      <main className="lg:col-span-7 px-gutter-md py-gutter-xl sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-center">
-        <div className="w-full max-w-lg bg-light-surface-card rounded-md border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-lg">
+        <div className="w-full bg-light-surface-card rounded-lg border border-light-outline-variant p-gutter-md sm:p-gutter-xl shadow-[0_4px_16px_-2px_rgba(31,78,121,0.08)] flex flex-col gap-gutter-lg">
           {/* Tab Switcher: Login / Register */}
           <div
             role="tablist"
@@ -393,80 +357,60 @@ export default function LoginRegisterPage() {
                       type="button"
                       aria-pressed={selectedRole === 'customer'}
                       onClick={() => setSelectedRole('customer')}
-                      className={`text-left p-gutter-md rounded-md flex flex-col gap-gutter-xs transition-colors duration-150 ${
+                      className={`min-h-[76px] text-left px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm transition-colors duration-150 ${
                         selectedRole === 'customer'
-                          ? 'border-2 border-deep-blue bg-deep-blue-tint'
+                          ? 'border border-deep-blue bg-deep-blue-tint'
                           : 'border border-light-outline-variant bg-light-surface-card hover:border-deep-blue'
                       }`}
                     >
-                      <div className="flex items-center justify-between w-full">
-                        <span className="w-10 h-10 rounded bg-light-surface-card text-deep-blue flex items-center justify-center border border-light-outline-variant">
-                          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-                            person
-                          </span>
+                      <span className="w-9 h-9 shrink-0 rounded bg-light-surface-card text-deep-blue flex items-center justify-center border border-light-outline-variant">
+                        <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                          person
                         </span>
-                        {selectedRole === 'customer' && (
-                          <span className="material-symbols-outlined text-[20px] text-deep-blue" aria-hidden="true">
-                            check_circle
-                          </span>
-                        )}
-                      </div>
-                      <span
-                        className={`font-title text-title-md ${
-                          selectedRole === 'customer' ? 'text-deep-blue' : 'text-light-on-surface'
-                        }`}
-                      >
-                        Customer
                       </span>
-                      <span
-                        className={`font-body text-body-md ${
-                          selectedRole === 'customer'
-                            ? 'text-on-deep-blue-tint'
-                            : 'text-light-on-surface-variant'
-                        }`}
-                      >
-                        Book trusted local pros
+                      <span className="min-w-0 flex-1 flex flex-col">
+                        <span className={`font-title text-title-md ${selectedRole === 'customer' ? 'text-deep-blue' : 'text-light-on-surface'}`}>
+                          Customer
+                        </span>
+                        <span className="font-body text-body-sm text-light-on-surface-variant">
+                          Book trusted local pros
+                        </span>
                       </span>
+                      {selectedRole === 'customer' && (
+                        <span className="material-symbols-outlined text-[20px] text-deep-blue" aria-hidden="true">
+                          check_circle
+                        </span>
+                      )}
                     </button>
 
                     <button
                       type="button"
                       aria-pressed={selectedRole === 'provider'}
                       onClick={() => setSelectedRole('provider')}
-                      className={`text-left p-gutter-md rounded-md flex flex-col gap-gutter-xs transition-colors duration-150 ${
+                      className={`min-h-[76px] text-left px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm transition-colors duration-150 ${
                         selectedRole === 'provider'
-                          ? 'border-2 border-deep-blue bg-deep-blue-tint'
+                          ? 'border border-deep-blue bg-deep-blue-tint'
                           : 'border border-light-outline-variant bg-light-surface-card hover:border-deep-blue'
                       }`}
                     >
-                      <div className="flex items-center justify-between w-full">
-                        <span className="w-10 h-10 rounded bg-light-surface-subtle text-light-on-surface-variant flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-                            handyman
-                          </span>
+                      <span className="w-9 h-9 shrink-0 rounded bg-light-surface-subtle text-light-on-surface-variant flex items-center justify-center">
+                        <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                          handyman
                         </span>
-                        {selectedRole === 'provider' && (
-                          <span className="material-symbols-outlined text-[20px] text-deep-blue" aria-hidden="true">
-                            check_circle
-                          </span>
-                        )}
-                      </div>
-                      <span
-                        className={`font-title text-title-md ${
-                          selectedRole === 'provider' ? 'text-deep-blue' : 'text-light-on-surface'
-                        }`}
-                      >
-                        Service Provider
                       </span>
-                      <span
-                        className={`font-body text-body-md ${
-                          selectedRole === 'provider'
-                            ? 'text-on-deep-blue-tint'
-                            : 'text-light-on-surface-variant'
-                        }`}
-                      >
-                        Offer your trade skills
+                      <span className="min-w-0 flex-1 flex flex-col">
+                        <span className={`font-title text-title-md ${selectedRole === 'provider' ? 'text-deep-blue' : 'text-light-on-surface'}`}>
+                          Service Provider
+                        </span>
+                        <span className="font-body text-body-sm text-light-on-surface-variant">
+                          Offer your trade skills
+                        </span>
                       </span>
+                      {selectedRole === 'provider' && (
+                        <span className="material-symbols-outlined text-[20px] text-deep-blue" aria-hidden="true">
+                          check_circle
+                        </span>
+                      )}
                     </button>
                   </div>
                 </fieldset>
@@ -653,7 +597,7 @@ export default function LoginRegisterPage() {
             </section>
           )}
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

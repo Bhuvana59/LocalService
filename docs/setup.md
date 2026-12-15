@@ -8,9 +8,9 @@
 
 ## 1. Set up the database
 
-In the Supabase Dashboard, open **SQL Editor** and run `database/schema.sql`, `database/customer_provider_reviews.sql`, and then `database/seed.sql`. The review SQL is idempotent and can also be run on an existing Supabase project.
+In the Supabase Dashboard, open **SQL Editor** and run `database/schema.sql`, `database/customer_provider_reviews.sql`, `database/bookings.sql`, and then `database/seed.sql`. The review and booking SQL are idempotent and can also be run on an existing Supabase project.
 
-Customers can open **Reviews & rate** on a provider card, read recent reviews, and submit one 1–5-star review per provider. Only signed-in customer accounts can submit reviews.
+Customers can open **My Bookings** to cancel or reschedule eligible bookings and raise a complaint. A customer can submit one 1–5-star review for each completed booking. LocalFix does not collect payments in the app; customers arrange payment directly with their provider.
 
 ## 2. Configure and start the API
 
